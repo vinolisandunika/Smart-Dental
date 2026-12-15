@@ -1,87 +1,107 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f766e">
-<title>歯科助手トレーニング</title>
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>歯科助手トレーニング - Smart Dental</title>
 <style>
-* { box-sizing: border-box; }
+:root {
+--teal-dark: #0f5c6e;
+--teal-main: #147d91;
+--teal-light: #e6f4f7;
+--bg-page: #f4f8f9;
+--card-bg: #ffffff;
+--text-main: #1e293b;
+--text-muted: #64748b;
+--border-color: #cbd5e1;
+--danger: #dc2626;
+--success: #0d9488;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+}
 
 body {
-margin: 0;
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-background: #f1f5f9;
-color: #1e293b;
-}
-
-header {
-background: #0f766e;
-color: white;
-padding: 16px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-position: sticky;
-top: 0;
-z-index: 2;
-}
-
-header h1 { font-size: 18px; margin: 0; }
-button { cursor: pointer; font: inherit; }
-
-.icon-btn {
-background: transparent;
-color: white;
-border: 0;
-font-size: 22px;
-}
-
-main {
-width: min(100%, 760px);
-margin: auto;
-padding: 16px 16px 90px;
-}
-
-.card {
-background: white;
-padding: 18px;
-border-radius: 16px;
-margin-bottom: 16px;
-box-shadow: 0 2px 8px #0f172a0a;
-}
-
-/* Login Screen Styles */
-.login-wrap {
+background-color: var(--bg-page);
+color: var(--text-main);
 min-height: 100vh;
-display: grid;
-place-items: center;
+}
+
+/* Auth Screen */
+#auth-screen {
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
 padding: 20px;
+background: linear-gradient(135deg, var(--teal-dark), var(--teal-main));
 }
 
-.login-card {
-width: min(100%, 400px);
-background: white;
-padding: 24px;
+.auth-card {
+background: var(--card-bg);
+width: 100%;
+max-width: 420px;
 border-radius: 16px;
-box-shadow: 0 4px 16px #0f172a14;
+padding: 28px;
+box-shadow: 0 15px 35px rgba(15, 92, 110, 0.22);
 }
 
-.login-header {
+.auth-header {
 text-align: center;
 margin-bottom: 20px;
 }
 
-.login-badge {
+.auth-badge {
 display: inline-block;
-background: #ccfbf1;
-color: #115e59;
-font-size: 13px;
-font-weight: 600;
-padding: 5px 12px;
+background: var(--teal-light);
+color: var(--teal-dark);
+font-size: 12px;
+font-weight: 700;
+padding: 4px 12px;
 border-radius: 999px;
-margin-bottom: 10px;
+margin-bottom: 8px;
+}
+
+.auth-header h1 {
+font-size: 20px;
+color: var(--teal-dark);
+margin-bottom: 4px;
+}
+
+.auth-header p {
+font-size: 13px;
+color: var(--text-muted);
+}
+
+.mode-tabs {
+display: grid;
+grid-template-columns: 1fr 1fr;
+background: var(--teal-light);
+padding: 4px;
+border-radius: 10px;
+margin-bottom: 18px;
+gap: 4px;
+}
+
+.mode-tab {
+border: none;
+background: transparent;
+padding: 9px;
+border-radius: 8px;
+font-size: 14px;
+font-weight: 600;
+color: var(--teal-dark);
+cursor: pointer;
+transition: 0.2s;
+}
+
+.mode-tab.active {
+background: var(--teal-main);
+color: #ffffff;
 }
 
 .form-group {
@@ -90,375 +110,335 @@ margin-bottom: 14px;
 
 .form-group label {
 display: block;
-font-size: 14px;
+font-size: 13px;
 font-weight: 600;
 margin-bottom: 6px;
-color: #1e293b;
+color: var(--text-main);
 }
 
 .form-group input {
 width: 100%;
-padding: 11px 12px;
-border: 1px solid #cbd5e1;
+padding: 11px 13px;
+border: 1.5px solid var(--border-color);
 border-radius: 10px;
 font-size: 15px;
 outline: none;
+transition: border-color 0.2s;
 }
 
 .form-group input:focus {
-border-color: #0f766e;
-box-shadow: 0 0 0 3px #ccfbf1;
+border-color: var(--teal-main);
 }
 
-.error-text {
-color: #dc2626;
+.hint-text {
+font-size: 12px;
+color: var(--text-muted);
+margin-top: 4px;
+}
+
+.btn-primary {
+width: 100%;
+background: var(--teal-main);
+color: #ffffff;
+border: none;
+padding: 12px;
+border-radius: 10px;
+font-size: 15px;
+font-weight: 700;
+cursor: pointer;
+transition: background 0.2s;
+margin-top: 6px;
+}
+
+.btn-primary:hover:not(:disabled) {
+background: var(--teal-dark);
+}
+
+.btn-primary:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+}
+
+#auth-error {
+margin-top: 12px;
+padding: 10px 12px;
+border-radius: 8px;
+background: #fef2f2;
+color: var(--danger);
 font-size: 13px;
-margin-top: 8px;
-min-height: 18px;
-line-height: 1.4;
+display: none;
+line-height: 1.45;
 }
 
-.profile {
+/* Main App */
+#app-screen {
+display: none;
+min-height: 100vh;
+}
+
+.topbar {
+background: var(--teal-dark);
+color: #ffffff;
+padding: 14px 20px;
 display: flex;
-gap: 16px;
+flex-wrap: wrap;
 align-items: center;
+justify-content: space-between;
+gap: 12px;
+position: sticky;
+top: 0;
+z-index: 20;
 }
 
-.avatar {
-width: 68px;
-height: 68px;
-border-radius: 50%;
-background: #ccfbf1;
-display: grid;
-place-items: center;
-font-size: 32px;
+.topbar-left h2 {
+font-size: 17px;
+font-weight: 700;
 }
 
-h2 { font-size: 20px; margin: 0 0 14px; }
-h3 { font-size: 17px; margin-top: 16px; color: #0f766e; }
-p { line-height: 1.7; }
+.topbar-left span {
+font-size: 12px;
+color: #bae6fd;
+}
 
-.muted { color: #64748b; font-size: 14px; }
+.topbar-right {
+display: flex;
+align-items: center;
+gap: 10px;
+}
 
-.task {
+.sync-pill {
+font-size: 12px;
+padding: 5px 10px;
+border-radius: 999px;
+background: rgba(255, 255, 255, 0.16);
+color: #ffffff;
+}
+
+.btn-logout {
+background: rgba(255, 255, 255, 0.15);
+color: #ffffff;
+border: 1px solid rgba(255, 255, 255, 0.35);
+padding: 6px 12px;
+border-radius: 8px;
+font-size: 13px;
+cursor: pointer;
+}
+
+.btn-logout:hover {
+background: rgba(255, 255, 255, 0.25);
+}
+
+.nav-tabs {
+display: flex;
+gap: 8px;
+padding: 14px 20px 0;
+max-width: 960px;
+margin: 0 auto;
+flex-wrap: wrap;
+}
+
+.nav-tab {
+border: 1px solid var(--border-color);
+background: var(--card-bg);
+color: var(--text-main);
+padding: 9px 16px;
+border-radius: 10px;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.nav-tab.active {
+background: var(--teal-main);
+color: #ffffff;
+border-color: var(--teal-main);
+}
+
+.container {
+max-width: 960px;
+margin: 16px auto 40px;
+padding: 0 20px;
+}
+
+.panel {
+display: none;
+background: var(--card-bg);
+border-radius: 14px;
+padding: 20px;
+box-shadow: 0 4px 16px rgba(15, 92, 110, 0.06);
+}
+
+.panel.active {
+display: block;
+}
+
+.checklist-item {
 display: flex;
 align-items: center;
 gap: 12px;
-padding: 13px 0;
-border-bottom: 1px solid #e2e8f0;
-}
-
-.task input {
-width: 21px;
-height: 21px;
-accent-color: #0f766e;
-}
-
-.task label { flex: 1; cursor: pointer; }
-
-.task.done label {
-color: #64748b;
-text-decoration: line-through;
-}
-
-.primary, .secondary {
-width: 100%;
-border: 0;
-border-radius: 10px;
-padding: 13px 16px;
-margin-top: 12px;
-font-weight: 600;
-}
-
-.primary { background: #0f766e; color: white; }
-.secondary { background: #ccfbf1; color: #115e59; }
-
-.back {
-border: 0;
-background: transparent;
-color: #0f766e;
-padding: 0 0 16px;
-font-weight: bold;
-}
-
-.step {
 padding: 12px;
-background: #f8fafc;
-border-radius: 8px;
-margin: 8px 0;
+border-bottom: 1px solid #e2e8f0;
+font-size: 15px;
+}
+
+.checklist-item:last-child {
+border-bottom: none;
+}
+
+.checklist-item input[type="checkbox"] {
+width: 20px;
+height: 20px;
+accent-color: var(--teal-main);
+cursor: pointer;
+}
+
+.checklist-item.done label {
+text-decoration: line-through;
+color: var(--text-muted);
+}
+
+.manual-card {
+border: 1px solid #e2e8f0;
+border-radius: 12px;
+padding: 16px;
+margin-bottom: 14px;
+background: var(--teal-light);
+}
+
+.manual-card h3 {
+color: var(--teal-dark);
+margin-bottom: 6px;
+font-size: 16px;
+}
+
+.manual-card p {
+font-size: 14px;
 line-height: 1.6;
 }
 
-.warning {
-background: #fff7ed;
-border-left: 4px solid #f59e0b;
-padding: 12px;
-border-radius: 8px;
-margin: 10px 0;
-}
-
 .video-box {
-background: #0f172a;
-color: white;
-aspect-ratio: 16 / 9;
-display: grid;
-place-items: center;
+border: 1px solid #e2e8f0;
 border-radius: 12px;
-text-align: center;
 padding: 16px;
-margin-bottom: 14px;
+background: #f8fafc;
 }
 
-.play { font-size: 48px; }
-
-nav {
-position: fixed;
-bottom: 0;
-left: 0;
-right: 0;
-background: white;
-border-top: 1px solid #e2e8f0;
-display: flex;
-justify-content: space-around;
-padding: 10px 4px;
-padding-bottom: max(10px, env(safe-area-inset-bottom));
-z-index: 3;
-}
-
-nav button {
-background: transparent;
-border: 0;
-color: #64748b;
-padding: 6px 10px;
-font-size: 13px;
-}
-
-nav button.active {
-color: #0f766e;
-font-weight: bold;
-}
-
-.hidden { display: none !important; }
-
-@media (min-width: 600px) {
-main { padding-top: 24px; }
-.card { padding: 24px; }
+.video-box input {
+width: 100%;
+padding: 10px 12px;
+border: 1px solid var(--border-color);
+border-radius: 8px;
+margin: 8px 0 12px;
+font-size: 14px;
 }
 </style>
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
-<div id="login-screen" class="login-wrap">
-<div class="login-card">
-<div class="login-header">
-<div class="login-badge">歯科助手トレーニング</div>
-<h2 style="margin-bottom: 6px;">スタッフログイン</h2>
-<p class="muted" style="margin: 0;">名前と生年月日を入力してください</p>
+<!-- Login / Register Screen -->
+<div id="auth-screen">
+<div class="auth-card">
+<div class="auth-header">
+<div class="auth-badge">SMART DENTAL ASSISTANT</div>
+<h1>歯科助手トレーニング</h1>
+<p>名前と生年月日だけで登録・ログインできます</p>
 </div>
 
-<form id="login-form">
+<div class="mode-tabs">
+<button type="button" id="tab-login" class="mode-tab active">ログイン</button>
+<button type="button" id="tab-register" class="mode-tab">新規登録</button>
+</div>
+
+<form id="auth-form">
 <div class="form-group">
-<label for="login-name">名前（ローマ字・ID）</label>
-<input type="text" id="login-name" placeholder="例: vinoli" autocomplete="username" required>
+<label for="user-name">名前（Name / ID）</label>
+<input
+type="text"
+id="user-name"
+placeholder="例: vinoli"
+autocomplete="username"
+required
+/>
+<div class="hint-text">半角英数字がおすすめです（例: vinoli）</div>
 </div>
 
 <div class="form-group">
-<label for="login-bday">生年月日（パスワード・6桁以上）</label>
-<input type="password" id="login-bday" placeholder="例: 20030512" minlength="6" autocomplete="current-password" required>
+<label for="user-bday">生年月日（Birthday / パスワード）</label>
+<input
+type="password"
+id="user-bday"
+placeholder="例: 20030512（6文字以上）"
+autocomplete="current-password"
+required
+/>
+<div class="hint-text">6文字以上の数字・英数字を入力してください</div>
 </div>
 
-<button type="submit" id="login-btn" class="primary">ログイン</button>
-<div id="login-error" class="error-text"></div>
+<button type="submit" id="auth-submit" class="btn-primary">ログイン</button>
+<div id="auth-error"></div>
 </form>
 </div>
 </div>
 
-<!-- APP SHELL (Shown after login) -->
-<div id="app-shell" class="hidden">
-<header>
-<button class="icon-btn" onclick="showPage('home')" aria-label="ホーム">☰</button>
-<h1>歯科助手トレーニング</h1>
-<button class="icon-btn" onclick="showSettings()" aria-label="設定">⚙</button>
+<!-- Main Workspace -->
+<div id="app-screen">
+<header class="topbar">
+<div class="topbar-left">
+<h2>歯科助手トレーニング</h2>
+<span id="current-user-label">ユーザー: -</span>
+</div>
+<div class="topbar-right">
+<span id="sync-status" class="sync-pill">同期待機中...</span>
+<button type="button" id="btn-logout" class="btn-logout">ログアウト</button>
+</div>
 </header>
 
-<main>
-<!-- HOME / CHECKLIST -->
-<section id="home">
-<div class="card profile">
-<div class="avatar">👤</div>
-<div>
-<h2 id="staff-display-name">安田 彩花</h2>
-<div>職種：歯科助手</div>
-<p class="muted" id="sync-status">トレーニングマニュアル・チェックリスト</p>
-</div>
-</div>
+<nav class="nav-tabs">
+<button type="button" class="nav-tab active" data-target="panel-checklist">日常チェックリスト</button>
+<button type="button" class="nav-tab" data-target="panel-manual">処置マニュアル</button>
+<button type="button" class="nav-tab" data-target="panel-video">動画メモ</button>
+</nav>
 
-<div class="card">
-<h2>今日のチェックリスト</h2>
-<p class="muted" id="today"></p>
-<p id="progress">完了 0 / 7</p>
+<main class="container">
+<section id="panel-checklist" class="panel active">
+<h3 style="margin-bottom: 12px; color: var(--teal-dark);">基本業務チェックリスト（自動保存）</h3>
+<div id="checklist-container"></div>
+</section>
 
-<div class="task" id="row-0">
-<input type="checkbox" id="task-0" onchange="updateTask(0)">
-<label for="task-0">1. サーバ電源・分電盤の立ち上げ</label>
+<section id="panel-manual" class="panel">
+<h3 style="margin-bottom: 12px; color: var(--teal-dark);">主要処置ステップ</h3>
+<div class="manual-card">
+<h3>1. CR（コンポジットレジン修復）</h3>
+<p>バキューム操作・防湿・ボンディング材とレジン器具の準備をスムーズに行います。</p>
 </div>
-
-<div class="task" id="row-1">
-<input type="checkbox" id="task-1" onchange="updateTask(1)">
-<label for="task-1">2. 診察室の準備（自動計算機・各機器電源）</label>
+<div class="manual-card">
+<h3>2. Set（補綴物・技工物装着）</h3>
+<p>仮着・本着セメントの練和タイミングと、術野の乾燥維持を確認します。</p>
 </div>
-
-<div class="task" id="row-2">
-<input type="checkbox" id="task-2" onchange="updateTask(2)">
-<label for="task-2">3. 新規患者登録・問診票の入力</label>
-</div>
-
-<div class="task" id="row-3">
-<input type="checkbox" id="task-3" onchange="updateTask(3)">
-<label for="task-3">4. 保険証の変更・確認・OCR読取</label>
-</div>
-
-<div class="task" id="row-4">
-<input type="checkbox" id="task-4" onchange="updateTask(4)">
-<label for="task-4">5. 各種発行・診察券・パンフレットお渡し</label>
-</div>
-
-<div class="task" id="row-5">
-<input type="checkbox" id="task-5" onchange="updateTask(5)">
-<label for="task-5">6. 器具の滅菌・消毒（超音波・オートクレーブ）</label>
-</div>
-
-<div class="task" id="row-6">
-<input type="checkbox" id="task-6" onchange="updateTask(6)">
-<label for="task-6">7. CR治療前の準備・基本の流れ</label>
-</div>
-
-<button class="primary" onclick="showPage('detail')">
-マニュアル詳細・手順を見る ➜
-</button>
+<div class="manual-card">
+<h3>3. 根治・根充（根管治療・根管充填）</h3>
+<p>ファイル・リーマー・根管洗浄液・根充材を術者の流れに合わせて準備します。</p>
 </div>
 </section>
 
-<!-- TASK DETAILS -->
-<section id="detail" class="hidden">
-<button class="back" onclick="showPage('home')">← 戻る</button>
-
-<div class="card">
-<h2>マニュアル詳細・業務手順</h2>
-
-<h3>1. 立ち上げ・診察室の準備</h3>
-<div class="step">
-<strong>電源オンの手順：</strong><br>
-1. 既成の下の大きいサーバー電源ON<br>
-2. 大きいサーバーの上のサーバー電源ON<br>
-3. 小さいサーバー電源ON<br>
-4. 受付画面の電源ON（パレット）<br>
-5. 受付業務：受付機になっているか確認、ネット予約（3ヶ月以内ネット予約可能、それ以外は受付かTELのみ）
-</div>
-<div class="step">
-自動計算機立ち上げ（脇・1,2,5,3,2,0,0）：右の横のカバーを開けてスイッチON。「診療の画面」になるまで待つ。
-</div>
-<div class="step">
-<strong>朝の準備リスト：</strong><br>
-- レントゲン室パソコン電源ON<br>
-- 器具準備・主要電源立ち上げ<br>
-- 補綴機・テレビ電源ON<br>
-- 吸入シャッター開ける<br>
-- 空気清浄機にアロマを入れて電源ON<br>
-- プリンターの用紙があるか確認
-</div>
-
-<h3>2. 会計・患者登録</h3>
-<div class="step">
-<strong>患者来院・管理：</strong><br>
-パレットに上下の診察券番号を入力。保険証確認ができたら必ず保険証を出してもらう（写真追加）。カルテを回す。歯科診療器具を立てる。中に入れたら上に送迎・圧入。
-</div>
-<div class="step">
-<strong>新規患者登録：</strong><br>
-問診票を記入してもらう。お薬手帳確認・保険証確認（あれば受給資格証）を預かる。F4 → スキャナー1に保険証をセットし右上の角に突き当て、F11（保険証OCR）→ OK。読み込み完了したら必要情報の入力画面で正しいか確認、誤っていれば入力する。
-</div>
-
-<h3>3. CR治療前の準備・基本の流れ</h3>
-<div class="step">
-<strong>CR処置前（基本）：</strong><br>
-- 虫歯に近い場合はデンキャッキャ（D CAVIOUS）を使用する、その後光照射を行う。<br>
-- 虫歯がない場合はHOT POIC準備。虫歯がある場合はNORMAL POIC準備。<br>
-- ボンディング使用時：ライトの光量を少なくして光を照射する。<br>
-- ハイトップ（PIC）やガン（GUN）などの指定用具を渡す。<br>
-- 電動機（プラスチックインスツルメント等）や各種ノズル（ノーマル、うがい等）を準備。
-</div>
-
-<div class="warning">
-⚠️ <strong>注意事項：</strong><br>
-針や鋭利な器具の取り扱いに十分注意すること。実際の手順は医院の感染対策マニュアルと指導者の指示に従ってください。
-</div>
-
-<button class="primary" onclick="showPage('video')">
-🎥 解説動画を再生する
-</button>
-
-<button class="secondary" onclick="showPage('home')">
-☑ チェックリストに戻る
-</button>
-</div>
-</section>
-
-<!-- VIDEO -->
-<section id="video" class="hidden">
-<button class="back" onclick="showPage('detail')">← 戻る</button>
-
-<div class="card">
-<h2>解説動画</h2>
-
-<div class="video-box" id="videoBox">
-<div>
-<div class="play">▶</div>
-<p>トレーニング動画（準備・滅菌・CR処置）</p>
-</div>
-</div>
-
-<h3>動画タイトル：歯科助手業務・滅菌・CR治療準備手順</h3>
-<p>説明：</p>
-<p>サーバー立ち上げから受付、保険証OCR読み込み、器具の滅菌・消毒、およびCR治療前の基本準備の流れを確認するためのトレーニング動画です。</p>
-
-<button class="primary" onclick="showPage('home')">
-☑ 確認完了してホームに戻る
-</button>
-</div>
-</section>
-
-<!-- SETTINGS -->
-<section id="settings" class="hidden">
-<button class="back" onclick="showPage('home')">← 戻る</button>
-<div class="card">
-<h2>設定</h2>
-<p>歯科助手トレーニングアプリ</p>
-<p class="muted" id="account-info">ログイン中：</p>
-<p class="muted">
-チェック状況は Firebase Realtime Database に保存されます。
-</p>
-<button class="secondary" onclick="resetTasks()">
-チェックリストをリセット
-</button>
-<button class="primary" onclick="logoutStaff()">
-ログアウト
-</button>
+<section id="panel-video" class="panel">
+<h3 style="margin-bottom: 8px; color: var(--teal-dark);">学習用動画リンク保存</h3>
+<p style="font-size: 13px; color: var(--text-muted);">よく見るトレーニング動画のURLを保存できます。</p>
+<div class="video-box">
+<input type="url" id="video-url-input" placeholder="https://www.youtube.com/watch?v=..." />
+<button type="button" id="save-video-btn" class="btn-primary" style="width: auto; padding: 9px 18px;">URLを保存</button>
+<p id="saved-video-display" style="margin-top: 12px; font-size: 14px; word-break: break-all;"></p>
 </div>
 </section>
 </main>
-
-<nav>
-<button id="nav-home" class="active" onclick="showPage('home')">🏠 ホーム</button>
-<button id="nav-detail" onclick="showPage('detail')">📋 マニュアル</button>
-<button id="nav-video" onclick="showPage('video')">🎥 動画</button>
-</nav>
 </div>
 
+<!-- Firebase Modular SDK -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
 getAuth,
+createUserWithEmailAndPassword,
 signInWithEmailAndPassword,
 signOut,
 onAuthStateChanged
@@ -466,8 +446,8 @@ onAuthStateChanged
 import {
 getDatabase,
 ref,
-get,
-set
+set,
+onValue
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
@@ -477,173 +457,245 @@ databaseURL: "https://dental-assistant-app-c5280-default-rtdb.asia-southeast1.fi
 projectId: "dental-assistant-app-c5280",
 storageBucket: "dental-assistant-app-c5280.firebasestorage.app",
 messagingSenderId: "1069649753601",
-appId: "1:1069649753601:web:baa830bf7c1730e500f200",
-measurementId: "G-1C1J3NN9SF"
+appId: "1:1069649753601:web:baa830bf7c1730e500f200"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-const pages = ['home', 'detail', 'video', 'settings'];
-const totalTasks = 7;
-let completed = Array(totalTasks).fill(false);
-let currentUser = null;
+const DEFAULT_ITEMS = [
+{ id: "item_1", text: "朝礼・身だしなみ・手指消毒の確認" },
+{ id: "item_2", text: "ユニット周りの準備とバキューム動作確認" },
+{ id: "item_3", text: "基本セット・CR / Set / 根治トレーの配置" },
+{ id: "item_4", text: "患者さんの誘導と問診・説明サポート" },
+{ id: "item_5", text: "診療後の片付け・洗浄・滅菌処理" }
+];
 
-// Today's date
-const now = new Date();
-document.getElementById('today').textContent =
-new Intl.DateTimeFormat('ja-JP', {
-year: 'numeric', month: '2-digit', day: '2-digit'
-}).format(now);
+let mode = "login"; // "login" | "register"
+let currentUid = null;
+let currentChecklistState = {};
+let dbUnsubscribeChecklist = null;
+let dbUnsubscribeVideo = null;
 
-const dateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+// DOM Elements
+const authScreen = document.getElementById("auth-screen");
+const appScreen = document.getElementById("app-screen");
+const tabLogin = document.getElementById("tab-login");
+const tabRegister = document.getElementById("tab-register");
+const authForm = document.getElementById("auth-form");
+const nameInput = document.getElementById("user-name");
+const bdayInput = document.getElementById("user-bday");
+const authSubmit = document.getElementById("auth-submit");
+const authError = document.getElementById("auth-error");
+const currentUserLabel = document.getElementById("current-user-label");
+const syncStatus = document.getElementById("sync-status");
+const btnLogout = document.getElementById("btn-logout");
+const checklistContainer = document.getElementById("checklist-container");
+const videoUrlInput = document.getElementById("video-url-input");
+const saveVideoBtn = document.getElementById("save-video-btn");
+const savedVideoDisplay = document.getElementById("saved-video-display");
 
-// Convert Name + Birthday -> Internal Email + Password
-function buildAuthCredentials(rawName, rawBday) {
-const trimmed = rawName.trim();
-const email = trimmed.includes('@')
-? trimmed.toLowerCase()
-: `${trimmed.toLowerCase().replace(/\s+/g, '.')}@clinic.local`;
-const password = rawBday.trim();
-return { email, password };
+// Convert Name -> synthetic Email behind the scenes
+function nameToEmail(rawName) {
+const cleaned = rawName
+.trim()
+.toLowerCase()
+.replace(/[^a-z0-9._-]/g, "_");
+const safeId = cleaned || "user";
+return `${safeId}@smartdental.local`;
 }
 
-function showPage(page) {
-pages.forEach(name => {
-document.getElementById(name).classList.toggle('hidden', name !== page);
-});
-
-['home', 'detail', 'video'].forEach(name => {
-const btn = document.getElementById('nav-' + name);
-if (btn) btn.classList.toggle('active', name === page);
-});
-
-window.scrollTo(0, 0);
+function showError(msg) {
+authError.textContent = msg;
+authError.style.display = "block";
 }
 
-function renderTasks() {
-completed.forEach((done, index) => {
-const checkbox = document.getElementById('task-' + index);
-const row = document.getElementById('row-' + index);
-if (checkbox) checkbox.checked = done;
-if (row) row.classList.toggle('done', done);
-});
-
-const count = completed.filter(Boolean).length;
-document.getElementById('progress').textContent = `完了 ${count} / ${totalTasks}`;
+function clearError() {
+authError.textContent = "";
+authError.style.display = "none";
 }
 
-async function saveChecklistToFirebase() {
-if (!currentUser) return;
-const syncStatus = document.getElementById('sync-status');
-try {
-await set(ref(db, `users/${currentUser.uid}/checklists/${dateKey}`), completed);
-if (syncStatus) syncStatus.textContent = 'Firebase Realtime Database に保存済み';
-} catch (err) {
-if (syncStatus) syncStatus.textContent = '保存エラー：通信を確認してください';
-}
-}
-
-async function loadChecklistFromFirebase(uid) {
-const syncStatus = document.getElementById('sync-status');
-try {
-const snap = await get(ref(db, `users/${uid}/checklists/${dateKey}`));
-if (snap.exists() && Array.isArray(snap.val())) {
-const saved = snap.val();
-completed = Array.from({ length: totalTasks }, (_, i) => Boolean(saved[i]));
+function setMode(newMode) {
+mode = newMode;
+clearError();
+if (mode === "login") {
+tabLogin.classList.add("active");
+tabRegister.classList.remove("active");
+authSubmit.textContent = "ログイン";
+bdayInput.setAttribute("autocomplete", "current-password");
 } else {
-completed = Array(totalTasks).fill(false);
+tabRegister.classList.add("active");
+tabLogin.classList.remove("active");
+authSubmit.textContent = "新規登録して開始";
+bdayInput.setAttribute("autocomplete", "new-password");
 }
-renderTasks();
-if (syncStatus) syncStatus.textContent = 'Firebase Realtime Database と同期中';
+}
+
+tabLogin.addEventListener("click", () => setMode("login"));
+tabRegister.addEventListener("click", () => setMode("register"));
+
+// Navigation Tabs
+document.querySelectorAll(".nav-tab").forEach((btn) => {
+btn.addEventListener("click", () => {
+document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
+document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+btn.classList.add("active");
+document.getElementById(btn.dataset.target).classList.add("active");
+});
+});
+
+function renderChecklist(stateObj = {}) {
+currentChecklistState = stateObj || {};
+checklistContainer.innerHTML = "";
+
+DEFAULT_ITEMS.forEach((item) => {
+const checked = Boolean(currentChecklistState[item.id]);
+const row = document.createElement("div");
+row.className = `checklist-item ${checked ? "done" : ""}`;
+
+const cb = document.createElement("input");
+cb.type = "checkbox";
+cb.id = item.id;
+cb.checked = checked;
+
+const lbl = document.createElement("label");
+lbl.htmlFor = item.id;
+lbl.textContent = item.text;
+lbl.style.cursor = "pointer";
+lbl.style.flex = "1";
+
+cb.addEventListener("change", async () => {
+if (!currentUid) return;
+currentChecklistState[item.id] = cb.checked;
+row.classList.toggle("done", cb.checked);
+syncStatus.textContent = "保存中...";
+try {
+await set(ref(db, `users/${currentUid}/checklist`), currentChecklistState);
+syncStatus.textContent = "保存済み ✓";
 } catch (err) {
-completed = Array(totalTasks).fill(false);
-renderTasks();
-if (syncStatus) syncStatus.textContent = '読み込みエラー';
+console.error(err);
+syncStatus.textContent = "保存エラー";
 }
-}
+});
 
-async function updateTask(index) {
-completed[index] = document.getElementById('task-' + index).checked;
-renderTasks();
-await saveChecklistToFirebase();
-}
-
-async function resetTasks() {
-completed = Array(totalTasks).fill(false);
-renderTasks();
-await saveChecklistToFirebase();
-showPage('home');
+row.appendChild(cb);
+row.appendChild(lbl);
+checklistContainer.appendChild(row);
+});
 }
 
-function showSettings() {
-showPage('settings');
+saveVideoBtn.addEventListener("click", async () => {
+if (!currentUid) return;
+const url = videoUrlInput.value.trim();
+syncStatus.textContent = "保存中...";
+try {
+await set(ref(db, `users/${currentUid}/videoUrl`), url);
+syncStatus.textContent = "保存済み ✓";
+} catch (err) {
+console.error(err);
+syncStatus.textContent = "保存エラー";
 }
+});
 
-async function logoutStaff() {
-await signOut(auth);
-}
-
-// Expose functions used by inline HTML handlers
-window.showPage = showPage;
-window.updateTask = updateTask;
-window.resetTasks = resetTasks;
-window.showSettings = showSettings;
-window.logoutStaff = logoutStaff;
-
-// Login Form Submit
-const loginForm = document.getElementById('login-form');
-const loginError = document.getElementById('login-error');
-const loginBtn = document.getElementById('login-btn');
-
-loginForm.addEventListener('submit', async (e) => {
+// Register or Login submit
+authForm.addEventListener("submit", async (e) => {
 e.preventDefault();
-loginError.textContent = '';
-loginBtn.disabled = true;
-loginBtn.textContent = 'ログイン中...';
+clearError();
 
-const nameVal = document.getElementById('login-name').value;
-const bdayVal = document.getElementById('login-bday').value;
-const { email, password } = buildAuthCredentials(nameVal, bdayVal);
+const rawName = nameInput.value.trim();
+const bdayPass = bdayInput.value.trim();
+
+if (!rawName) {
+showError("名前を入力してください。");
+return;
+}
+if (bdayPass.length < 6) {
+showError("生年月日（パスワード）は6文字以上で入力してください。");
+return;
+}
+
+const syntheticEmail = nameToEmail(rawName);
+authSubmit.disabled = true;
+authSubmit.textContent = mode === "register" ? "登録中..." : "ログイン中...";
 
 try {
-await signInWithEmailAndPassword(auth, email, password);
-} catch (err) {
-loginError.textContent = '名前または生年月日が正しくありません。Firebase Users に登録済みか確認してください。';
-} finally {
-loginBtn.disabled = false;
-loginBtn.textContent = 'ログイン';
-}
+if (mode === "register") {
+const cred = await createUserWithEmailAndPassword(auth, syntheticEmail, bdayPass);
+await set(ref(db, `users/${cred.user.uid}/profile`), {
+displayName: rawName,
+createdAt: Date.now()
 });
-
-// Auth State Observer
-const loginScreen = document.getElementById('login-screen');
-const appShell = document.getElementById('app-shell');
-const staffDisplayName = document.getElementById('staff-display-name');
-const accountInfo = document.getElementById('account-info');
-
-onAuthStateChanged(auth, async (user) => {
-currentUser = user;
-if (user) {
-loginScreen.classList.add('hidden');
-appShell.classList.remove('hidden');
-
-const labelName = user.email ? user.email.split('@')[0] : 'スタッフ';
-staffDisplayName.textContent = labelName;
-accountInfo.textContent = `ログイン中：${labelName} (${user.email || ''})`;
-
-await loadChecklistFromFirebase(user.uid);
-showPage('home');
 } else {
-completed = Array(totalTasks).fill(false);
-renderTasks();
-appShell.classList.add('hidden');
-loginScreen.classList.remove('hidden');
+await signInWithEmailAndPassword(auth, syntheticEmail, bdayPass);
+}
+} catch (err) {
+console.error(err);
+const code = err.code || "";
+if (code === "auth/email-already-in-use") {
+showError("この名前はすでに登録されています。「ログイン」タブからログインしてください。");
+} else if (code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password") {
+showError("名前または生年月日が一致しません。まだ登録していない場合は「新規登録」タブから登録してください。");
+} else if (code === "auth/weak-password") {
+showError("生年月日（パスワード）は6文字以上にしてください。");
+} else if (code === "auth/network-request-failed") {
+showError("ネットワーク接続を確認してください。");
+} else {
+showError(`エラーが発生しました (${code || err.message})`);
+}
+} finally {
+authSubmit.disabled = false;
+authSubmit.textContent = mode === "login" ? "ログイン" : "新規登録して開始";
 }
 });
 
-renderTasks();
+btnLogout.addEventListener("click", async () => {
+await signOut(auth);
+});
+
+// Auth state listener
+onAuthStateChanged(auth, (user) => {
+if (dbUnsubscribeChecklist) {
+dbUnsubscribeChecklist();
+dbUnsubscribeChecklist = null;
+}
+if (dbUnsubscribeVideo) {
+dbUnsubscribeVideo();
+dbUnsubscribeVideo = null;
+}
+
+if (user) {
+currentUid = user.uid;
+authScreen.style.display = "none";
+appScreen.style.display = "block";
+
+const displayName = nameInput.value.trim() || user.email.split("@")[0];
+currentUserLabel.textContent = `ユーザー: ${displayName}`;
+syncStatus.textContent = "同期中...";
+
+const checklistRef = ref(db, `users/${currentUid}/checklist`);
+dbUnsubscribeChecklist = onValue(checklistRef, (snap) => {
+renderChecklist(snap.exists() ? snap.val() : {});
+syncStatus.textContent = "同期済み ✓";
+});
+
+const videoRef = ref(db, `users/${currentUid}/videoUrl`);
+dbUnsubscribeVideo = onValue(videoRef, (snap) => {
+const url = snap.exists() ? snap.val() : "";
+videoUrlInput.value = url;
+if (url) {
+savedVideoDisplay.innerHTML = `保存済み: <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+} else {
+savedVideoDisplay.textContent = "保存された動画URLはありません。";
+}
+});
+} else {
+currentUid = null;
+appScreen.style.display = "none";
+authScreen.style.display = "flex";
+renderChecklist({});
+}
+});
 </script>
 </body>
 </html>
