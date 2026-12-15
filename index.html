@@ -4,23 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Smart Dental" />
-<meta name="theme-color" content="#0f5c6e" />
-<title>歯科助手トレーニング - Smart Dental</title>
+<title>Dental Clinic Assistant App</title>
 <style>
 :root {
---teal-dark: #0f5c6e;
---teal-main: #147d91;
---teal-light: #e6f4f7;
---bg-page: #f4f8f9;
+--navy-dark: #0f2942;
+--teal-main: #137a94;
+--teal-light: #e6f4f8;
+--bg-soft: #f1f5f9;
 --card-bg: #ffffff;
---text-main: #1e293b;
+--text-main: #0f172a;
 --text-muted: #64748b;
---border-color: #cbd5e1;
---danger: #dc2626;
---success: #0d9488;
---warning: #d97706;
+--border: #cbd5e1;
+--success: #10b981;
+--warn: #f59e0b;
+--danger: #ef4444;
 }
 
 * {
@@ -31,684 +29,844 @@ font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sa
 }
 
 body {
-background-color: var(--bg-page);
+background: var(--bg-soft);
 color: var(--text-main);
 min-height: 100vh;
 }
 
-/* Auth Screen (Unchanged) */
+/* SCREEN 1: LOGIN */
 #auth-screen {
 min-height: 100vh;
 display: flex;
 align-items: center;
 justify-content: center;
 padding: 20px;
-background: linear-gradient(135deg, var(--teal-dark), var(--teal-main));
+background: linear-gradient(160deg, #e2e8f0, #f8fafc);
 }
 
-.auth-card {
-background: var(--card-bg);
+.phone-card {
 width: 100%;
-max-width: 420px;
-border-radius: 16px;
-padding: 28px;
-box-shadow: 0 15px 35px rgba(15, 92, 110, 0.22);
+max-width: 410px;
+background: var(--card-bg);
+border-radius: 28px;
+padding: 24px;
+box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+border: 1px solid #e2e8f0;
 }
 
-.auth-header {
-text-align: center;
-margin-bottom: 20px;
+.lang-top-row {
+display: flex;
+justify-content: flex-end;
+margin-bottom: 10px;
 }
 
-.auth-badge {
-display: inline-block;
-background: var(--teal-light);
-color: var(--teal-dark);
+.lang-select {
+padding: 6px 10px;
+border-radius: 8px;
+border: 1px solid var(--border);
+background: #f8fafc;
 font-size: 12px;
-font-weight: 700;
-padding: 4px 12px;
-border-radius: 999px;
-margin-bottom: 8px;
+font-weight: 600;
+color: var(--text-main);
+cursor: pointer;
 }
 
-.auth-header h1 {
+.brand-box {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 18px;
+}
+
+.brand-icon {
+width: 48px;
+height: 48px;
+border-radius: 12px;
+background: var(--teal-light);
+color: var(--teal-main);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 24px;
+font-weight: 800;
+border: 1px solid #bae6fd;
+}
+
+.brand-title {
 font-size: 20px;
-color: var(--teal-dark);
-margin-bottom: 4px;
+font-weight: 800;
+color: var(--navy-dark);
+line-height: 1.25;
 }
 
-.auth-header p {
-font-size: 13px;
-color: var(--text-muted);
-}
-
-.mode-tabs {
+.mode-switch {
 display: grid;
 grid-template-columns: 1fr 1fr;
-background: var(--teal-light);
+gap: 6px;
+background: var(--bg-soft);
 padding: 4px;
 border-radius: 10px;
-margin-bottom: 18px;
-gap: 4px;
+margin-bottom: 16px;
 }
 
-.mode-tab {
+.mode-btn {
 border: none;
 background: transparent;
-padding: 9px;
+padding: 7px;
 border-radius: 8px;
-font-size: 14px;
-font-weight: 600;
-color: var(--teal-dark);
+font-size: 13px;
+font-weight: 700;
+color: var(--text-muted);
 cursor: pointer;
-transition: 0.2s;
 }
 
-.mode-tab.active {
-background: var(--teal-main);
-color: #ffffff;
+.mode-btn.active {
+background: #ffffff;
+color: var(--teal-main);
+box-shadow: 0 2px 6px rgba(0,0,0,0.06);
 }
 
-.form-group {
+.input-group {
 margin-bottom: 14px;
 }
 
-.form-group label {
+.input-group label {
 display: block;
-font-size: 13px;
-font-weight: 600;
-margin-bottom: 6px;
+font-size: 12px;
+font-weight: 700;
 color: var(--text-main);
+margin-bottom: 6px;
 }
 
-.form-group input, .form-group select, .form-group textarea {
+.input-group input, .input-group select {
 width: 100%;
 padding: 11px 13px;
-border: 1.5px solid var(--border-color);
 border-radius: 10px;
-font-size: 15px;
+border: 1px solid var(--border);
+font-size: 14px;
 outline: none;
-transition: border-color 0.2s;
 background: #ffffff;
 }
 
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+.input-group input:focus {
 border-color: var(--teal-main);
 }
 
-.hint-text {
-font-size: 12px;
-color: var(--text-muted);
-margin-top: 4px;
-}
-
-.btn-primary {
+.btn-login {
 width: 100%;
+padding: 12px;
+border: none;
+border-radius: 10px;
 background: var(--teal-main);
 color: #ffffff;
-border: none;
-padding: 12px;
-border-radius: 10px;
 font-size: 15px;
 font-weight: 700;
 cursor: pointer;
-transition: background 0.2s;
 margin-top: 6px;
 }
 
-.btn-primary:hover:not(:disabled) {
-background: var(--teal-dark);
+.btn-login:hover {
+background: #0e6075;
 }
 
-.btn-primary:disabled {
-opacity: 0.6;
-cursor: not-allowed;
-}
-
-.btn-sm {
-padding: 6px 11px;
+.auth-footer-links {
+margin-top: 16px;
+text-align: center;
 font-size: 12px;
-border-radius: 8px;
+color: var(--text-muted);
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+
+.auth-footer-links button {
+background: none;
 border: none;
+color: var(--text-muted);
+font-size: 12px;
 cursor: pointer;
-font-weight: 600;
+text-decoration: underline;
 }
 
-.btn-edit {
-background: var(--teal-light);
-color: var(--teal-dark);
-}
-
-.btn-danger {
-background: #fee2e2;
-color: var(--danger);
-}
-
-#auth-error {
-margin-top: 12px;
-padding: 10px 12px;
+#auth-msg {
+margin-top: 10px;
+padding: 9px 12px;
 border-radius: 8px;
+font-size: 12px;
+display: none;
 background: #fef2f2;
 color: var(--danger);
-font-size: 13px;
-display: none;
-line-height: 1.45;
 }
 
-/* Main App */
-#app-screen {
+/* MAIN APP WORKSPACE */
+#main-app {
 display: none;
-min-height: 100vh;
+padding-bottom: 90px;
 }
 
-.topbar {
-background: var(--teal-dark);
-color: #ffffff;
-padding: 14px 20px;
-display: flex;
-flex-wrap: wrap;
-align-items: center;
-justify-content: space-between;
-gap: 12px;
+.app-header {
+background: #ffffff;
+border-bottom: 1px solid #e2e8f0;
+padding: 14px 18px;
 position: sticky;
 top: 0;
-z-index: 20;
+z-index: 30;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
 }
 
-.topbar-left h2 {
+.app-header-left h2 {
 font-size: 17px;
-font-weight: 700;
+font-weight: 800;
+color: var(--navy-dark);
 }
 
-.topbar-left span {
+.app-header-left p {
 font-size: 12px;
-color: #bae6fd;
+color: var(--text-muted);
 }
 
-.topbar-right {
+.app-header-right {
 display: flex;
 align-items: center;
 gap: 8px;
 flex-wrap: wrap;
 }
 
-.sync-pill {
-font-size: 12px;
-padding: 5px 10px;
-border-radius: 999px;
-background: rgba(255, 255, 255, 0.16);
-color: #ffffff;
-}
-
-.btn-lang {
-background: #ffffff;
-color: var(--teal-dark);
-border: none;
+.btn-mini {
 padding: 6px 10px;
 border-radius: 8px;
+border: 1px solid var(--border);
+background: #ffffff;
 font-size: 12px;
 font-weight: 700;
 cursor: pointer;
+color: var(--text-main);
 }
 
-.btn-logout {
-background: rgba(255, 255, 255, 0.15);
-color: #ffffff;
-border: 1px solid rgba(255, 255, 255, 0.35);
-padding: 6px 12px;
-border-radius: 8px;
-font-size: 13px;
-cursor: pointer;
-}
-
-.btn-logout:hover {
-background: rgba(255, 255, 255, 0.25);
-}
-
-.nav-tabs {
+.screen-nav {
 display: flex;
 gap: 8px;
-padding: 14px 20px 0;
-max-width: 960px;
+padding: 12px 16px;
+max-width: 920px;
 margin: 0 auto;
-flex-wrap: wrap;
+overflow-x: auto;
 }
 
-.nav-tab {
-border: 1px solid var(--border-color);
-background: var(--card-bg);
-color: var(--text-main);
-padding: 9px 15px;
-border-radius: 10px;
+.screen-tab {
+padding: 9px 14px;
+border-radius: 12px;
+border: 1px solid var(--border);
+background: #ffffff;
 font-size: 13px;
-font-weight: 600;
+font-weight: 700;
+color: var(--text-main);
 cursor: pointer;
+white-space: nowrap;
 }
 
-.nav-tab.active {
+.screen-tab.active {
 background: var(--teal-main);
 color: #ffffff;
 border-color: var(--teal-main);
 }
 
-.container {
-max-width: 960px;
-margin: 16px auto 40px;
-padding: 0 20px;
+.app-container {
+max-width: 920px;
+margin: 0 auto;
+padding: 0 16px;
 }
 
-.panel {
+.screen-panel {
 display: none;
-background: var(--card-bg);
-border-radius: 14px;
+background: #ffffff;
+border-radius: 20px;
 padding: 20px;
-box-shadow: 0 4px 16px rgba(15, 92, 110, 0.06);
+box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+border: 1px solid #e2e8f0;
 }
 
-.panel.active {
+.screen-panel.active {
 display: block;
 }
 
-.banner-bar {
-display: flex;
-justify-content: space-between;
-align-items: center;
-background: var(--teal-light);
-padding: 10px 14px;
-border-radius: 10px;
-margin-bottom: 14px;
+/* SCREEN 2: DAILY CHECKLIST */
+.date-sub {
 font-size: 13px;
-color: var(--teal-dark);
-font-weight: 700;
-flex-wrap: wrap;
-gap: 8px;
+color: var(--text-muted);
+margin-bottom: 14px;
+font-weight: 600;
 }
 
-.checklist-item {
+.task-card {
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+padding: 12px 14px;
+margin-bottom: 10px;
+background: #ffffff;
+}
+
+.task-top {
 display: flex;
-align-items: flex-start;
+align-items: center;
 justify-content: space-between;
-gap: 12px;
-padding: 12px;
-border-bottom: 1px solid #e2e8f0;
-font-size: 15px;
+gap: 10px;
 }
 
-.checklist-item:last-child {
-border-bottom: none;
-}
-
-.checklist-left {
+.task-check-wrap {
 display: flex;
-align-items: flex-start;
-gap: 12px;
+align-items: center;
+gap: 10px;
 flex: 1;
 }
 
-.checklist-item input[type="checkbox"] {
-width: 20px;
-height: 20px;
-margin-top: 2px;
+.task-check-wrap input[type="checkbox"] {
+width: 19px;
+height: 19px;
 accent-color: var(--teal-main);
 cursor: pointer;
 }
 
-.checklist-item.done label {
-text-decoration: line-through;
+.task-title-jp {
+font-size: 14px;
+font-weight: 700;
+color: var(--text-main);
+}
+
+.task-title-en {
+font-size: 12px;
 color: var(--text-muted);
 }
 
-.done-time-badge {
-font-size: 12px;
-color: var(--success);
-background: #f0fdfa;
-border: 1px solid #99f6e4;
-padding: 3px 8px;
-border-radius: 999px;
-font-weight: 700;
-white-space: nowrap;
-}
-
-.assigned-tag {
-display: inline-block;
-font-size: 11px;
-background: #fef3c7;
-color: #92400e;
-padding: 2px 7px;
-border-radius: 6px;
-margin-left: 6px;
-font-weight: 700;
-}
-
-.search-input {
-width: 100%;
-padding: 11px 14px;
-border: 1.5px solid var(--border-color);
-border-radius: 10px;
-font-size: 14px;
-margin-bottom: 16px;
-}
-
-.manual-card {
-border: 1px solid #e2e8f0;
-border-radius: 12px;
-padding: 16px;
-margin-bottom: 14px;
-background: var(--teal-light);
-}
-
-.manual-card h3 {
-color: var(--teal-dark);
-margin-bottom: 6px;
-font-size: 16px;
-}
-
-.manual-card p {
-font-size: 14px;
-line-height: 1.6;
-margin-bottom: 8px;
-}
-
-.detail-box {
-background: #ffffff;
-border: 1px solid #cbd5e1;
-border-radius: 8px;
-padding: 10px 12px;
-font-size: 13px;
-margin-top: 8px;
-line-height: 1.55;
-}
-
-.detail-box strong {
-color: var(--teal-dark);
-}
-
-.video-box {
-border: 1px solid #e2e8f0;
-border-radius: 12px;
-padding: 16px;
-background: #f8fafc;
-margin-bottom: 16px;
-}
-
-.video-box input {
-width: 100%;
-padding: 10px 12px;
-border: 1px solid var(--border-color);
-border-radius: 8px;
-margin: 8px 0 12px;
-font-size: 14px;
-background: #ffffff;
-}
-
-.video-item {
+.task-actions {
 display: flex;
-justify-content: space-between;
 align-items: center;
-gap: 10px;
-flex-wrap: wrap;
-border: 1px solid #e2e8f0;
+gap: 6px;
+}
+
+.btn-done-pill {
+background: #d1fae5;
+color: #065f46;
+border: none;
+padding: 5px 10px;
+border-radius: 8px;
+font-size: 12px;
+font-weight: 700;
+cursor: pointer;
+}
+
+.btn-help {
 background: #ffffff;
-padding: 12px 14px;
-border-radius: 10px;
+color: var(--text-main);
+border: 1px solid var(--border);
+padding: 5px 10px;
+border-radius: 8px;
+font-size: 12px;
+font-weight: 700;
+cursor: pointer;
+}
+
+.btn-help:hover {
+background: var(--teal-light);
+border-color: var(--teal-main);
+}
+
+.help-drawer {
+display: none;
+margin-top: 12px;
+padding: 12px;
+border-radius: 12px;
+background: var(--teal-light);
+border: 1px solid #bae6fd;
+}
+
+.help-drawer.open {
+display: block;
+}
+
+.help-drawer p {
+font-size: 13px;
+color: var(--text-main);
 margin-bottom: 10px;
-}
-
-.log-row {
-display: flex;
-justify-content: space-between;
-align-items: center;
-gap: 10px;
-flex-wrap: wrap;
-padding: 10px 12px;
-border-bottom: 1px solid #e2e8f0;
-font-size: 13px;
-}
-
-.stats-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-gap: 12px;
-margin-bottom: 16px;
-}
-
-.stat-box {
-background: var(--teal-light);
-border-radius: 12px;
-padding: 14px;
-text-align: center;
-}
-
-.stat-num {
-font-size: 22px;
-font-weight: 800;
-color: var(--teal-dark);
-}
-
-.stat-label {
-font-size: 12px;
-color: var(--text-muted);
-margin-top: 4px;
-}
-
-.chat-window {
-border: 1px solid #e2e8f0;
-border-radius: 12px;
-padding: 14px;
-background: #f8fafc;
-max-height: 290px;
-overflow-y: auto;
-margin-bottom: 12px;
-}
-
-.bubble {
-padding: 10px 12px;
-border-radius: 10px;
-margin-bottom: 8px;
-font-size: 14px;
 line-height: 1.5;
 }
 
-.bubble-bot {
+.video-embed-box {
+border-radius: 12px;
+overflow: hidden;
+background: #0f172a;
+border: 1px solid #cbd5e1;
+}
+
+.video-embed-box video, .video-embed-box iframe {
+width: 100%;
+height: 210px;
+display: block;
+border: none;
+}
+
+/* SCREEN 3: TREATMENT EXPLANATIONS */
+.search-box {
+width: 100%;
+padding: 11px 14px;
+border-radius: 12px;
+border: 1px solid var(--border);
+font-size: 14px;
+margin-bottom: 16px;
+background: #f8fafc;
+}
+
+.treatment-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+gap: 14px;
+}
+
+.treat-card {
+border: 1px solid #e2e8f0;
+border-radius: 16px;
+padding: 14px;
+background: #ffffff;
+text-align: center;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.treat-card:hover {
+border-color: var(--teal-main);
+transform: translateY(-2px);
+box-shadow: 0 8px 18px rgba(19, 122, 148, 0.1);
+}
+
+.treat-art {
+font-size: 36px;
+height: 68px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: var(--teal-light);
+border-radius: 12px;
+margin-bottom: 10px;
+}
+
+.treat-name-jp {
+font-size: 14px;
+font-weight: 800;
+color: var(--navy-dark);
+}
+
+.treat-name-en {
+font-size: 12px;
+color: var(--text-muted);
+margin-top: 2px;
+}
+
+.treat-detail-view {
+display: none;
+border: 1px solid #bae6fd;
+background: var(--teal-light);
+border-radius: 16px;
+padding: 18px;
+margin-top: 16px;
+}
+
+.treat-detail-view.active {
+display: block;
+}
+
+/* SCREEN 4: DOCTOR & ADMIN DASHBOARD */
+.dash-top-grid {
+display: grid;
+grid-template-columns: 150px 1fr;
+gap: 16px;
+align-items: center;
+margin-bottom: 18px;
+background: #f8fafc;
+padding: 14px;
+border-radius: 14px;
+border: 1px solid #e2e8f0;
+}
+
+.rate-ring {
+width: 110px;
+height: 110px;
+border-radius: 50%;
+background: conic-gradient(var(--teal-main) 0% 84%, #e2e8f0 84% 100%);
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto;
+}
+
+.rate-inner {
+width: 84px;
+height: 84px;
+border-radius: 50%;
+background: #ffffff;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 20px;
+font-weight: 800;
+color: var(--navy-dark);
+}
+
+.bar-chart {
+display: flex;
+align-items: flex-end;
+gap: 10px;
+height: 110px;
+padding-top: 10px;
+}
+
+.bar-col {
+flex: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+font-size: 11px;
+color: var(--text-muted);
+}
+
+.bar-fill {
+width: 100%;
+background: var(--teal-main);
+border-radius: 6px 6px 0 0;
+min-height: 8px;
+}
+
+.staff-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 9px 12px;
+border-bottom: 1px solid #f1f5f9;
+font-size: 14px;
+}
+
+.doc-box {
+border: 1px solid #e2e8f0;
+border-radius: 14px;
+padding: 14px;
+margin-top: 14px;
+background: #ffffff;
+}
+
+.doc-box h4 {
+font-size: 14px;
+font-weight: 800;
+color: var(--navy-dark);
+margin-bottom: 10px;
+}
+
+.inline-form {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+margin-bottom: 10px;
+}
+
+.inline-form input, .inline-form select {
+flex: 1;
+min-width: 150px;
+padding: 9px 11px;
+border-radius: 9px;
+border: 1px solid var(--border);
+font-size: 13px;
+}
+
+/* FLOATING CUTE AI ASSISTANT ICON */
+.ai-fab {
+position: fixed;
+right: 18px;
+bottom: 18px;
+z-index: 50;
+display: flex;
+flex-direction: column;
+align-items: center;
+cursor: pointer;
+background: none;
+border: none;
+}
+
+.ai-cute-circle {
+width: 64px;
+height: 64px;
+border-radius: 50%;
+background: #ffffff;
+border: 3px solid var(--teal-main);
+box-shadow: 0 10px 25px rgba(15, 41, 66, 0.22);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 32px;
+}
+
+.ai-fab-label {
+margin-top: 4px;
+background: var(--navy-dark);
+color: #ffffff;
+font-size: 11px;
+font-weight: 700;
+padding: 2px 8px;
+border-radius: 999px;
+}
+
+.ai-modal {
+display: none;
+position: fixed;
+right: 18px;
+bottom: 96px;
+width: 330px;
+max-width: calc(100vw - 36px);
+background: #ffffff;
+border-radius: 18px;
+box-shadow: 0 16px 38px rgba(15, 23, 42, 0.24);
+border: 1px solid #cbd5e1;
+z-index: 60;
+overflow: hidden;
+}
+
+.ai-modal.open {
+display: block;
+}
+
+.ai-modal-head {
+background: var(--teal-main);
+color: #ffffff;
+padding: 12px 14px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-weight: 700;
+font-size: 14px;
+}
+
+.ai-modal-body {
+padding: 12px;
+max-height: 230px;
+overflow-y: auto;
+background: #f8fafc;
+}
+
+.ai-msg {
+padding: 8px 10px;
+border-radius: 10px;
+margin-bottom: 8px;
+font-size: 13px;
+line-height: 1.45;
+}
+
+.ai-msg.bot {
 background: var(--teal-light);
 color: var(--text-main);
 }
 
-.bubble-user {
-background: var(--teal-main);
+.ai-msg.user {
+background: var(--navy-dark);
 color: #ffffff;
-margin-left: 18%;
+margin-left: 16%;
 }
 
-.chat-row {
+.ai-modal-foot {
 display: flex;
-gap: 8px;
-flex-wrap: wrap;
+gap: 6px;
+padding: 10px;
+border-top: 1px solid #e2e8f0;
+background: #ffffff;
 }
 
-.chat-row input {
+.ai-modal-foot input {
 flex: 1;
-min-width: 180px;
-padding: 10px 12px;
-border: 1px solid var(--border-color);
+padding: 8px 10px;
 border-radius: 8px;
-font-size: 14px;
+border: 1px solid var(--border);
+font-size: 13px;
+}
+
+@media (max-width: 600px) {
+.dash-top-grid {
+grid-template-columns: 1fr;
+}
 }
 </style>
 </head>
 <body>
 
-<!-- Login / Register Screen (Preserved) -->
+<!-- SCREEN 1: LOGIN / REGISTER -->
 <div id="auth-screen">
-<div class="auth-card">
-<div class="auth-header">
-<div class="auth-badge">SMART DENTAL ASSISTANT</div>
-<h1>歯科助手トレーニング</h1>
-<p>名前と生年月日だけで登録・ログインできます</p>
+<div class="phone-card">
+<div class="lang-top-row">
+<select id="auth-lang-select" class="lang-select" aria-label="Language">
+<option value="ja">日本語 (Default)</option>
+<option value="en">English</option>
+<option value="si">සිංහල (Sinhala)</option>
+</select>
 </div>
 
-<div class="mode-tabs">
-<button type="button" id="tab-login" class="mode-tab active">ログイン</button>
-<button type="button" id="tab-register" class="mode-tab">新規登録</button>
+<div class="brand-box">
+<div class="brand-icon">🦷</div>
+<div class="brand-title" id="login-brand-title">Dental Clinic<br>Assistant App</div>
 </div>
 
-<form id="auth-form">
-<div class="form-group">
-<label for="user-name">名前（Name / ID）</label>
-<input
-type="text"
-id="user-name"
-placeholder="例: vinoli（院長は doctor）"
-autocomplete="username"
-required
-/>
-<div class="hint-text">半角英数字がおすすめです（Doctor管理は「doctor」または「admin」）</div>
+<div class="mode-switch">
+<button type="button" id="mode-login-btn" class="mode-btn active">ログイン / Login</button>
+<button type="button" id="mode-reg-btn" class="mode-btn">新規登録 / Register</button>
 </div>
 
-<div class="form-group">
-<label for="user-bday">生年月日（Birthday / パスワード）</label>
-<input
-type="password"
-id="user-bday"
-placeholder="例: 20030512（6文字以上）"
-autocomplete="current-password"
-required
-/>
-<div class="hint-text">6文字以上の数字・英数字を入力してください</div>
+<form id="login-form">
+<div class="input-group">
+<label for="login-name" id="lbl-login-name">お名前 / Full Name</label>
+<input type="text" id="login-name" placeholder="例: vinoli（Doctor/Admin: doctor / admin）" required />
 </div>
 
-<button type="submit" id="auth-submit" class="btn-primary">ログイン</button>
-<div id="auth-error"></div>
+<div class="input-group">
+<label for="login-pw" id="lbl-login-pw">生年月日（パスワード）/ Birthday (PW)</label>
+<input type="password" id="login-pw" placeholder="YYYY/MM/DD（6文字以上）" required />
+</div>
+
+<button type="submit" id="login-submit-btn" class="btn-login">ログイン / Login</button>
+<div id="auth-msg"></div>
 </form>
+
+<div class="auth-footer-links">
+<button type="button" id="btn-forgot-pw">パスワードを忘れた方 / Forgot PW</button>
+<button type="button" id="btn-admin-quick">管理者用ログイン / Admin & Doctor Login</button>
+</div>
 </div>
 </div>
 
-<!-- Main App -->
-<div id="app-screen">
-<header class="topbar">
-<div class="topbar-left">
-<h2 id="header-title">歯科助手トレーニング</h2>
-<span id="current-user-label">ユーザー: -</span>
+<!-- MAIN APP (SCREENS 2, 3, 4 + FLOATING AI) -->
+<div id="main-app">
+<header class="app-header">
+<div class="app-header-left">
+<h2 id="header-app-title">Dental Clinic Assistant App</h2>
+<p id="header-user-info">User: -</p>
 </div>
-<div class="topbar-right">
-<button type="button" id="btn-lang" class="btn-lang">日本語 / EN</button>
-<span id="sync-status" class="sync-pill">同期待機中...</span>
-<button type="button" id="btn-logout" class="btn-logout">ログアウト</button>
+<div class="app-header-right">
+<select id="app-lang-select" class="lang-select">
+<option value="ja">日本語 (Default)</option>
+<option value="en">English</option>
+<option value="si">සිංහල (Sinhala)</option>
+</select>
+<button type="button" id="btn-app-logout" class="btn-mini">ログアウト</button>
 </div>
 </header>
 
-<nav class="nav-tabs">
-<button type="button" class="nav-tab active" data-target="panel-checklist" id="tab-checklist">日常チェックリスト</button>
-<button type="button" class="nav-tab" data-target="panel-manual" id="tab-manual">処置マニュアル・検索</button>
-<button type="button" class="nav-tab" data-target="panel-video" id="tab-video">動画ライブラリ</button>
-<button type="button" class="nav-tab" data-target="panel-history" id="tab-history">履歴・変更ログ</button>
-<button type="button" class="nav-tab" data-target="panel-ai" id="tab-ai">AIアシスタント</button>
-<button type="button" class="nav-tab" data-target="panel-doctor" id="tab-doctor" style="display:none; background:#fef3c7; color:#92400e; border-color:#f59e0b;">Doctor管理・レポート</button>
+<nav class="screen-nav">
+<button type="button" class="screen-tab active" data-screen="scr-checklist" id="tab-scr-checklist">今日のチェックリスト</button>
+<button type="button" class="screen-tab" data-screen="scr-treatments" id="tab-scr-treatments">治療説明ガイド</button>
+<button type="button" class="screen-tab" data-screen="scr-doctor" id="tab-scr-doctor" style="display:none;">管理者ダッシュボード</button>
 </nav>
 
-<main class="container">
-<!-- 1. Daily Checklist (Auto Reset Every YYYY-MM-DD + Auto Timestamp on Complete) -->
-<section id="panel-checklist" class="panel active">
-<div class="banner-bar">
-<span id="banner-date">📅 本日: -</span>
-<span id="banner-count">完了: 0 / 0</span>
-</div>
-<h3 id="sec-checklist" style="margin-bottom: 12px; color: var(--teal-dark);">基本業務・割り当てタスク（毎日自動リセット・完了時刻自動保存）</h3>
-<div id="checklist-container"></div>
+<main class="app-container">
+<!-- SCREEN 2: DAILY CHECKLIST -->
+<section id="scr-checklist" class="screen-panel active">
+<h2 style="font-size:20px; font-weight:800; color:var(--navy-dark);" id="chk-main-title">今日のチェックリスト</h2>
+<div style="font-size:14px; font-weight:700; color:var(--text-muted); margin-top:2px;">Daily Checklist</div>
+<div class="date-sub" id="chk-date-display">2026.12.16</div>
+<div id="checklist-items-wrap"></div>
 </section>
 
-<!-- 2. Treatment Manual + Search + Steps + Instruments + Training Videos -->
-<section id="panel-manual" class="panel">
-<h3 id="sec-manual" style="margin-bottom: 12px; color: var(--teal-dark);">処置マニュアル・検索（Steps / 器具 / 動画）</h3>
-<input type="text" id="manual-search" class="search-input" placeholder="CR, Set, 根治, バキューム, セメント, 滅菌 などで検索..." />
-<div id="manual-cards-container"></div>
-</section>
+<!-- SCREEN 3: TREATMENT EXPLANATIONS -->
+<section id="scr-treatments" class="screen-panel">
+<h2 style="font-size:20px; font-weight:800; color:var(--navy-dark);" id="trt-main-title">治療説明ガイド</h2>
+<div style="font-size:14px; font-weight:700; color:var(--text-muted); margin-bottom:12px;">Treatment Explanations</div>
 
-<!-- 3. Clinic Video Library (Doctor/Admin CRUD + Staff View) & Personal Video URL -->
-<section id="panel-video" class="panel">
-<h3 id="sec-video" style="margin-bottom: 8px; color: var(--teal-dark);">クリニック公式トレーニング動画ライブラリ</h3>
-<p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">ログイン中のスタッフのみ閲覧できます。Doctor/Adminは追加・編集・削除が可能です。</p>
+<input type="text" id="treatment-search-input" class="search-box" placeholder="🔍 治療名・手順を検索 / Search dental treatments..." />
 
-<div id="doctor-video-panel" class="video-box" style="display:none; background: var(--teal-light); border-color: var(--teal-main);">
-<h4 style="color: var(--teal-dark); margin-bottom: 8px;">🎬 Doctor/Admin 動画追加・編集</h4>
-<input type="hidden" id="vid-edit-key" />
-<input type="text" id="vid-title" placeholder="動画タイトル（例: CR充填時のバキューム操作）" />
-<input type="text" id="vid-tag" placeholder="処置タグ（例: CR / Set / 根治 / 滅菌）" />
-<input type="url" id="vid-url" placeholder="https://www.youtube.com/watch?v=... または動画URL" />
-<div style="display:flex; gap:8px;">
-<button type="button" id="btn-save-vid" class="btn-primary" style="width:auto; padding:9px 18px;">動画を保存</button>
-<button type="button" id="btn-cancel-vid" class="btn-logout" style="display:none; color:var(--text-main); border-color:var(--border-color);">キャンセル</button>
+<div class="treatment-grid" id="treatment-grid-wrap"></div>
+
+<div class="treat-detail-view" id="treatment-detail-box">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+<h3 id="detail-treat-title" style="color:var(--navy-dark); font-size:17px;"></h3>
+<button type="button" id="close-detail-btn" class="btn-mini">✕ 閉じる</button>
 </div>
-</div>
-
-<div id="clinic-videos-container" style="margin-bottom: 18px;"></div>
-
-<div class="video-box">
-<h4 style="font-size: 14px; color: var(--teal-dark);">📌 個人用クイック動画URL保存</h4>
-<input type="url" id="video-url-input" placeholder="https://www.youtube.com/watch?v=..." />
-<button type="button" id="save-video-btn" class="btn-primary" style="width: auto; padding: 9px 18px;">URLを保存</button>
-<p id="saved-video-display" style="margin-top: 12px; font-size: 14px; word-break: break-all;"></p>
+<p id="detail-treat-desc" style="font-size:14px; line-height:1.55; margin-bottom:10px;"></p>
+<p id="detail-treat-steps" style="font-size:13px; background:#fff; padding:10px; border-radius:10px; margin-bottom:12px;"></p>
+<div class="video-embed-box" id="detail-treat-video"></div>
 </div>
 </section>
 
-<!-- 4. Task History & Modification History -->
-<section id="panel-history" class="panel">
-<h3 id="sec-history" style="margin-bottom: 12px; color: var(--teal-dark);">タスク履歴 & 変更履歴（History）</h3>
-<div class="form-group" style="max-width: 250px;">
-<label for="history-date">日付を選択（YYYY-MM-DD）</label>
-<input type="date" id="history-date" />
+<!-- SCREEN 4: DOCTOR & ADMIN DASHBOARD -->
+<section id="scr-doctor" class="screen-panel">
+<h2 style="font-size:20px; font-weight:800; color:var(--navy-dark);">管理者ダッシュボード</h2>
+<div style="font-size:13px; font-weight:700; color:var(--text-muted); margin-bottom:14px;">Doctor & Admin Dashboard</div>
+
+<div class="dash-top-grid">
+<div>
+<div style="font-size:12px; font-weight:700; text-align:center; margin-bottom:6px;" id="doc-rate-label">本日の達成率</div>
+<div class="rate-ring" id="doc-rate-ring">
+<div class="rate-inner" id="doc-rate-text">0%</div>
 </div>
-<h4 style="font-size: 14px; color: var(--teal-dark); margin: 10px 0 6px;">選択日のチェックリスト履歴</h4>
-<div id="history-day-list" style="margin-bottom: 18px;"></div>
-
-<h4 style="font-size: 14px; color: var(--teal-dark); margin: 10px 0 6px;">変更・操作ログ（Checked / Unchecked / Assigned / Video）</h4>
-<div id="history-mod-list"></div>
-</section>
-
-<!-- 5. AI Dental Assistant Helper (Chat & Voice) -->
-<section id="panel-ai" class="panel">
-<h3 id="sec-ai" style="margin-bottom: 8px; color: var(--teal-dark);">AI 歯科助手サポート（Chat & Voice）</h3>
-<p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">CR、Set、根治（根管治療）、滅菌、バキュームなどの準備器具や流れを質問できます。</p>
-<div class="chat-window" id="ai-chat-window">
-<div class="bubble bubble-bot">こんにちは！歯科助手AIアシスタントです。「CRの器具」「根治の手順」「滅菌」などを入力して質問してください。</div>
 </div>
-<div class="chat-row">
-<input type="text" id="ai-question-input" placeholder="質問を入力（例: CRの準備物は？）..." />
-<button type="button" id="ai-send-btn" class="btn-primary" style="width:auto; margin-top:0; padding:10px 18px;">送信</button>
-<button type="button" id="ai-voice-btn" class="btn-lang" style="border:1px solid var(--teal-main); padding:10px 12px;">🔊 音声読上</button>
+<div>
+<div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">スタッフ別 達成分析 (Staff Analysis)</div>
+<div class="bar-chart" id="doc-bar-chart"></div>
 </div>
-</section>
-
-<!-- 6. Doctor / Admin Dashboard + Assign Tasks + Daily Reports -->
-<section id="panel-doctor" class="panel">
-<h3 style="margin-bottom: 12px; color: var(--teal-dark);">🩺 Doctor / Admin ダッシュボード & デイリーレポート</h3>
-
-<div class="stats-grid">
-<div class="stat-box"><div class="stat-num" id="doc-staff-count">0</div><div class="stat-label">登録スタッフ数</div></div>
-<div class="stat-box"><div class="stat-num" id="doc-done-count">0</div><div class="stat-label">本日完了タスク</div></div>
-<div class="stat-box"><div class="stat-num" id="doc-pending-count">0</div><div class="stat-label">本日未完了タスク</div></div>
 </div>
 
-<div class="video-box" style="background: var(--teal-light); border-color: var(--teal-main);">
-<h4 style="color: var(--teal-dark); margin-bottom: 8px;">➕ アシスタントへタスク割り当て（Assign Task）</h4>
-<div class="form-group">
-<label for="assign-user-select">対象アシスタント</label>
-<select id="assign-user-select"></select>
-</div>
-<div class="form-group">
-<label for="assign-task-input">タスク内容</label>
-<input type="text" id="assign-task-input" placeholder="例: 2番チェアの印象材補充・根治トレー準備" />
-</div>
-<button type="button" id="btn-assign-task" class="btn-primary" style="width:auto; padding:9px 20px;">タスクを割り当て</button>
+<div class="doc-box">
+<h4>スタッフ進捗 / Staff Activity</h4>
+<div id="doc-staff-list"></div>
 </div>
 
-<h4 style="color: var(--teal-dark); margin: 14px 0 8px;">📋 スタッフ別 本日レポート（完了時刻・未完了・履歴）</h4>
-<div id="doc-report-list"></div>
+<div class="doc-box">
+<h4>チェックリスト編集 / Manage Checklist</h4>
+<div class="inline-form">
+<input type="text" id="new-chk-jp" placeholder="日本語タスク名（例: 印象材の準備）" />
+<input type="text" id="new-chk-en" placeholder="English Task (e.g. Prep Impression)" />
+<button type="button" id="btn-add-chk-task" class="btn-login" style="width:auto; padding:9px 14px; margin-top:0;">+ タスク追加</button>
+</div>
+<div id="doc-manage-tasks-list"></div>
+</div>
+
+<div class="doc-box">
+<h4>トレーニング動画管理 / Upload & Delete Training Videos</h4>
+<div class="inline-form">
+<select id="doc-vid-target-key">
+<option value="unit_prep">診療ユニットの準備 / Unit Prep</option>
+<option value="sterilization">滅菌器の稼働確認 / Sterilization</option>
+<option value="chart_check">新規カルテの確認 / Patient Charts</option>
+<option value="packing">器具のパッキング / Pack Instruments</option>
+<option value="caries">虫歯治療 / Cavity Treatment</option>
+<option value="scaling">歯石除去・スケーリング / Scaling</option>
+<option value="extraction">抜歯手順と患者説明 / Extraction</option>
+<option value="endo">根管治療 / Root Canal Therapy</option>
+</select>
+<input type="url" id="doc-vid-url" placeholder="動画URL (.mp4 または YouTube)" />
+<button type="button" id="btn-doc-save-vid" class="btn-login" style="width:auto; padding:9px 14px; margin-top:0;">動画追加/更新</button>
+</div>
+<div id="doc-videos-list"></div>
+</div>
 </section>
 </main>
+
+<!-- CUTE FLOATING AI DENTAL ASSISTANT -->
+<button type="button" class="ai-fab" id="ai-fab-btn" title="AI Dental Assistant">
+<div class="ai-cute-circle">🦷</div>
+<span class="ai-fab-label">AI Q&A</span>
+</button>
+
+<div class="ai-modal" id="ai-modal-box">
+<div class="ai-modal-head">
+<span>🦷 Cute Dental AI Assistant</span>
+<button type="button" id="ai-close-btn" style="background:none; border:none; color:#fff; font-size:16px; cursor:pointer;">✕</button>
+</div>
+<div class="ai-modal-body" id="ai-chat-msgs">
+<div class="ai-msg bot">こんにちは！パッキング・滅菌・虫歯治療・根管治療など、何でも質問してくださいね！</div>
+</div>
+<div class="ai-modal-foot">
+<input type="text" id="ai-input-box" placeholder="質問を入力..." />
+<button type="button" id="ai-send-btn" class="btn-mini" style="background:var(--teal-main); color:#fff; border:none;">送信</button>
+</div>
+</div>
 </div>
 
-<!-- Firebase Modular SDK (Preserved Config) -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -724,7 +882,6 @@ ref,
 set,
 push,
 remove,
-update,
 onValue,
 get
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -744,792 +901,519 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-// Register inline PWA Manifest for iPhone / Android Home Screen
-const manifestData = {
-name: "Smart Dental Assistant",
-short_name: "Smart Dental",
-start_url: ".",
-display: "standalone",
-background_color: "#0f5c6e",
-theme_color: "#0f5c6e"
-};
-const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
-const manifestLink = document.createElement("link");
-manifestLink.rel = "manifest";
-manifestLink.href = URL.createObjectURL(manifestBlob);
-document.head.appendChild(manifestLink);
-
-const DEFAULT_ITEMS = [
-{ id: "item_1", ja: "朝礼・身だしなみ・手指消毒の確認", en: "Morning briefing, appearance & hand hygiene check" },
-{ id: "item_2", ja: "ユニット周りの準備とバキューム動作確認", en: "Unit setup & vacuum suction check" },
-{ id: "item_3", ja: "基本セット・CR / Set / 根治トレーの配置", en: "Prepare Basic Set, CR / Set / Endo trays" },
-{ id: "item_4", ja: "患者さんの誘導と問診・説明サポート", en: "Patient guidance & consultation support" },
-{ id: "item_5", ja: "診療後の片付け・洗浄・滅菌処理", en: "Cleanup, washing & sterilization after clinic" }
-];
-
-const MANUALS = [
+const DEFAULT_CHECKLIST = [
 {
-key: "cr",
-titleJa: "1. CR（コンポジットレジン修復）",
-titleEn: "1. CR (Composite Resin Restoration)",
-summaryJa: "虫歯除去後にレジンを充填し光照射で硬化させます。防湿とバキューム操作が重要です。",
-summaryEn: "Filling cavity with composite resin and curing with light. Isolation and suction are essential.",
-stepsJa: "① 麻酔 → ② 虫歯除去 → ③ 防湿（ロールワッテ） → ④ エッチング・ボンディング → ⑤ レジン充填・光照射 → ⑥ 咬合調整・研磨",
-stepsEn: "1. Anesthesia -> 2. Caries removal -> 3. Isolation -> 4. Etch & Bond -> 5. Fill & Cure -> 6. Bite & Polish",
-toolsJa: "基本セット、バキューム、ロールワッテ、ボンディング材、マイクロブラシ、CRペースト、充填器、光照射器、咬合紙、研磨バー",
-toolsEn: "Basic set, Vacuum, Cotton rolls, Bonding, Microbrush, CR paste, Instrument, Curing light, Articulating paper, Polishing burs"
+id: "unit_prep",
+jp: "診療ユニットの準備",
+en: "Prep Treatment Units",
+si: "ප්‍රතිකාර යුනිට් සූදානම් කිරීම",
+help: "チェア周りのバキューム・エア/ウォーターシリンジ・ライトの動作を確認し、清潔なカバーをかけます。",
+video: "https://www.w3schools.com/html/mov_bbb.mp4"
 },
 {
-key: "set",
-titleJa: "2. Set（補綴物・技工物装着）",
-titleEn: "2. Set (Crown / Inlay / Bridge Cementation)",
-summaryJa: "技工物をセメントで装着する処置です。セメント練和のタイミングと乾燥維持が大切です。",
-summaryEn: "Cementing prosthetics. Cement mixing timing and keeping the field dry are critical.",
-stepsJa: "① 仮封除去・清掃 → ② 試適・コンタクト/咬合確認 → ③ 防湿・乾燥 → ④ セメント練和・塗布 → ⑤ 圧接・余剰セメント除去 → ⑥ 最終咬合確認",
-stepsEn: "1. Temp removal & clean -> 2. Try-in & check -> 3. Dry & isolate -> 4. Mix & apply cement -> 5. Seat & remove excess -> 6. Final check",
-toolsJa: "基本セット、エキスカ、技工物、コンタクトゲージ、咬合紙、練板・スパチュラ、合着用セメント、探針、フロス",
-toolsEn: "Basic set, Excavator, Prosthesis, Contact gauge, Articulating paper, Mixing pad & spatula, Cement, Explorer, Floss"
+id: "sterilization",
+jp: "滅菌器の稼働確認",
+en: "Autoclave Sterilization Check",
+si: "ජීවානුහරණ යන්ත්‍රය (Autoclave) පරීක්ෂා කිරීම",
+help: "オートクレーブの水位・インジケーター・滅菌サイクルログを確認します。",
+video: "https://www.w3schools.com/html/mov_bbb.mp4"
+},
+{
+id: "chart_check",
+jp: "新規カルテの確認",
+en: "Review Patient Charts",
+si: "නව රෝගී වාර්තා (Charts) පරීක්ෂා කිරීම",
+help: "本日の予約患者さんのアレルギー・持病・主訴（CR / 抜歯 / 根管など）を事前確認します。",
+video: "https://www.w3schools.com/html/mov_bbb.mp4"
+},
+{
+id: "packing",
+jp: "器具のパッキング",
+en: "Pack Dental Instruments",
+si: "දන්ත උපකරණ ඇසුරුම් කිරීම (Packing)",
+help: "洗浄・乾燥した器具を滅菌パウチに入れ、隙間なくシーラーで密封します。",
+video: "https://www.w3schools.com/html/mov_bbb.mp4"
+}
+];
+
+const TREATMENTS = [
+{
+key: "caries",
+icon: "🦷",
+jp: "虫歯治療",
+en: "Cavity Treatment",
+si: "දිරුම් දත් ප්‍රතිකාරය (CR)",
+desc: "虫歯部分を除去し、コンポジットレジン（CR）や修復材で歯の形態と機能を回復する処置です。",
+steps: "手順: ① 麻酔・防湿 → ② う蝕除去 → ③ ボンディング・充填 → ④ 光照射・咬合調整",
+video: "https://www.w3schools.com/html/mov_bbb.mp4"
+},
+{
+key: "scaling",
+icon: "🪥",
+jp: "歯石除去・スケーリング",
+en: "Scaling & Cleaning",
+si: "මැල්ල ඉවත් කිරීම / පිරිසිදු කිරීම",
+desc: "歯面に付着した歯石やプラークを除去し、歯周病や歯肉炎を予防する処置です。",
+steps: "手順: ① 歯肉状態確認 → ② 超音波スケーラー/キュレットで歯石除去 → ③ 研磨・仕上げ",
+video: "https://www.w3schools.com/html/mov_bbb.mp4"
+},
+{
+key: "extraction",
+icon: "🩺",
+jp: "抜歯手順と患者説明",
+en: "Extraction Explanation Guide",
+si: "දත් ගැලවීම සහ රෝගී උපදෙස්",
+desc: "抜歯前後の注意点（止血・うがい制限・投薬）を患者さんにわかりやすく説明するガイドです。",
+steps: "手順: ① 術前説明・同意 → ② 抜歯介助・止血ガーゼ圧迫 → ③ 術後注意事項の説明",
+video: "https://www.w3schools.com/html/mov_bbb.mp4"
 },
 {
 key: "endo",
-titleJa: "3. 根治・根充（根管治療・根管充填）",
-titleEn: "3. Endo (Root Canal Treatment & Obturation)",
-summaryJa: "根管内の清掃・消毒と薬剤充填を行います。清潔操作と器具の受け渡しが重要です。",
-summaryEn: "Cleaning, disinfecting, and filling root canals. Sterile handling and smooth transfer are key.",
-stepsJa: "① 髄室開拡・抜髄 → ② 根管長測定 → ③ ファイル・リーマーで拡大 → ④ 次亜塩素酸Na・EDTAで洗浄 → ⑤ ペーパーポイント乾燥 → ⑥ 貼薬・仮封（根充時はガッタパーチャ充填）",
-stepsEn: "1. Access -> 2. Working length -> 3. Shape with files/reamers -> 4. Irrigate -> 5. Dry with paper points -> 6. Medicate & seal",
-toolsJa: "基本セット、ファイル、リーマー、根管長測定器、洗浄シリンジ（次亜塩素酸・オキシドール）、ペーパーポイント、ガッタパーチャ、シーラー、仮封材",
-toolsEn: "Basic set, Files, Reamers, Apex locator, Irrigation syringes, Paper points, Gutta-percha, Sealer, Temp seal"
-},
-{
-key: "sterilization",
-titleJa: "4. 滅菌・感染対策（Sterilization）",
-titleEn: "4. Sterilization & Infection Control",
-summaryJa: "使用済み器具の一次消毒・超音波洗浄・滅菌パック・オートクレーブ滅菌の手順です。",
-summaryEn: "Primary disinfection, ultrasonic cleaning, pouch sealing, and autoclave sterilization.",
-stepsJa: "① 厚手グローブ着用で回収 → ② 酵素洗剤浸漬 → ③ 超音波洗浄・水洗・乾燥 → ④ 滅菌パック封入 → ⑤ オートクレーブ滅菌",
-stepsEn: "1. Collect with gloves -> 2. Enzymatic soak -> 3. Ultrasonic clean & dry -> 4. Seal pouch -> 5. Autoclave",
-toolsJa: "厚手グローブ、酵素洗剤、超音波洗浄機、滅菌バッグ、シーラー、オートクレーブ、インジケーター",
-toolsEn: "Heavy gloves, Enzymatic detergent, Ultrasonic cleaner, Sterilization pouches, Sealer, Autoclave, Indicator"
+icon: "🔬",
+jp: "根管治療",
+en: "Root Canal Therapy",
+si: "මුල් ඇල ප්‍රතිකාරය (Root Canal)",
+desc: "感染した歯髄や根管内を清掃・消毒し、根管充填材で緊密に封鎖する治療です。",
+steps: "手順: ① 髄室開拡・根管長測定 → ② ファイル拡大・根管洗浄 → ③ 貼薬または根管充填",
+video: "https://www.w3schools.com/html/mov_bbb.mp4"
 }
 ];
 
-let lang = "ja";
-let lastBotReply = "こんにちは！歯科助手AIアシスタントです。";
-
-function getTodayKey() {
-const d = new Date();
-return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-
-function getTimeStr() {
-return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-}
-
-function getDateTimeStr() {
-return `${getTodayKey()} ${getTimeStr()}`;
-}
-
-let mode = "login";
+let authMode = "login";
 let currentUid = null;
 let currentName = "";
-let isDoctor = false;
-let todayChecklistData = {};
-let todayAssignedData = {};
-let clinicVideosData = {};
-let allUsersData = {};
-let unsubs = [];
+let isStaffAdmin = false;
+let customChecklist = [];
+let userTodayChecks = {};
+let customVideos = {};
+let allUsers = {};
+let listeners = [];
 
-const authScreen = document.getElementById("auth-screen");
-const appScreen = document.getElementById("app-screen");
-const tabLogin = document.getElementById("tab-login");
-const tabRegister = document.getElementById("tab-register");
-const authForm = document.getElementById("auth-form");
-const nameInput = document.getElementById("user-name");
-const bdayInput = document.getElementById("user-bday");
-const authSubmit = document.getElementById("auth-submit");
-const authError = document.getElementById("auth-error");
-const currentUserLabel = document.getElementById("current-user-label");
-const syncStatus = document.getElementById("sync-status");
-const btnLogout = document.getElementById("btn-logout");
-const btnLang = document.getElementById("btn-lang");
-const checklistContainer = document.getElementById("checklist-container");
-const videoUrlInput = document.getElementById("video-url-input");
-const saveVideoBtn = document.getElementById("save-video-btn");
-const savedVideoDisplay = document.getElementById("saved-video-display");
-
-function nameToEmail(rawName) {
-const cleaned = rawName.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
-return `${cleaned || "user"}@smartdental.local`;
+function getTodayStr() {
+const d = new Date();
+return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
 }
 
-function showError(msg) {
-authError.textContent = msg;
-authError.style.display = "block";
+function getTodayKey() {
+return getTodayStr().replace(/\./g, "-");
 }
 
-function clearError() {
-authError.textContent = "";
-authError.style.display = "none";
+function nameToEmail(n) {
+const clean = n.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+return `${clean || "staff"}@smartdental.local`;
 }
 
-function setMode(newMode) {
-mode = newMode;
-clearError();
-if (mode === "login") {
-tabLogin.classList.add("active");
-tabRegister.classList.remove("active");
-authSubmit.textContent = lang === "ja" ? "ログイン" : "Login";
-bdayInput.setAttribute("autocomplete", "current-password");
-} else {
-tabRegister.classList.add("active");
-tabLogin.classList.remove("active");
-authSubmit.textContent = lang === "ja" ? "新規登録して開始" : "Register & Start";
-bdayInput.setAttribute("autocomplete", "new-password");
+function getVideoEmbedHtml(url) {
+if (!url) return "";
+if (url.includes("youtube.com/watch?v=")) {
+const vid = url.split("v=")[1].split("&")[0];
+return `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1&mute=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
 }
+if (url.includes("youtu.be/")) {
+const vid = url.split("youtu.be/")[1].split("?")[0];
+return `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1&mute=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+}
+return `<video src="${url}" controls autoplay muted playsinline></video>`;
 }
 
-tabLogin.addEventListener("click", () => setMode("login"));
-tabRegister.addEventListener("click", () => setMode("register"));
+function getActiveLanguage() {
+return document.getElementById("app-lang-select").value || document.getElementById("auth-lang-select").value || "ja";
+}
 
-btnLang.addEventListener("click", () => {
-lang = lang === "ja" ? "en" : "ja";
-document.getElementById("header-title").textContent = lang === "ja" ? "歯科助手トレーニング" : "Smart Dental Assistant";
-document.getElementById("sec-checklist").textContent = lang === "ja"
-? "基本業務・割り当てタスク（毎日自動リセット・完了時刻自動保存）"
-: "Daily & Assigned Tasks (Auto Daily Reset & Timestamp)";
-document.getElementById("sec-manual").textContent = lang === "ja"
-? "処置マニュアル・検索（Steps / 器具 / 動画）"
-: "Treatment Manual & Search (Steps / Tools / Videos)";
-document.getElementById("sec-video").textContent = lang === "ja"
-? "クリニック公式トレーニング動画ライブラリ"
-: "Clinic Training Video Library";
-document.getElementById("sec-history").textContent = lang === "ja"
-? "タスク履歴 & 変更履歴（History）"
-: "Task & Modification History";
-document.getElementById("sec-ai").textContent = lang === "ja"
-? "AI 歯科助手サポート（Chat & Voice）"
-: "AI Dental Assistant Helper";
-btnLogout.textContent = lang === "ja" ? "ログアウト" : "Logout";
-setMode(mode);
+function syncLanguage(val) {
+document.getElementById("auth-lang-select").value = val;
+document.getElementById("app-lang-select").value = val;
 renderChecklist();
-renderManuals(document.getElementById("manual-search").value);
-renderClinicVideos();
-});
-
-document.querySelectorAll(".nav-tab").forEach((btn) => {
-btn.addEventListener("click", () => {
-document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
-document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-btn.classList.add("active");
-document.getElementById(btn.dataset.target).classList.add("active");
-});
-});
-
-async function recordModLog(actionText) {
-if (!currentUid) return;
-try {
-await set(push(ref(db, `users/${currentUid}/modLogs`)), {
-action: actionText,
-user: currentName,
-date: getTodayKey(),
-time: getDateTimeStr()
-});
-} catch (err) {
-console.error("Log error:", err);
-}
+renderTreatments(document.getElementById("treatment-search-input").value);
 }
 
+document.getElementById("auth-lang-select").addEventListener("change", (e) => syncLanguage(e.target.value));
+document.getElementById("app-lang-select").addEventListener("change", (e) => syncLanguage(e.target.value));
+
+// Auth Mode Toggle
+document.getElementById("mode-login-btn").addEventListener("click", () => {
+authMode = "login";
+document.getElementById("mode-login-btn").classList.add("active");
+document.getElementById("mode-reg-btn").classList.remove("active");
+document.getElementById("login-submit-btn").textContent = "ログイン / Login";
+});
+
+document.getElementById("mode-reg-btn").addEventListener("click", () => {
+authMode = "register";
+document.getElementById("mode-reg-btn").classList.add("active");
+document.getElementById("mode-login-btn").classList.remove("active");
+document.getElementById("login-submit-btn").textContent = "新規登録 / Register";
+});
+
+document.getElementById("btn-admin-quick").addEventListener("click", () => {
+document.getElementById("login-name").value = "doctor";
+document.getElementById("login-name").focus();
+});
+
+document.getElementById("btn-forgot-pw").addEventListener("click", () => {
+const box = document.getElementById("auth-msg");
+box.style.display = "block";
+box.style.background = "#e6f4f8";
+box.style.color = "#0f2942";
+box.textContent = "生年月日（YYYY/MM/DD・6文字以上）がパスワードです。新規登録時は同じ生年月日を入力してください。";
+});
+
+// Screen Tabs
+document.querySelectorAll(".screen-tab").forEach((tab) => {
+tab.addEventListener("click", () => {
+document.querySelectorAll(".screen-tab").forEach((t) => t.classList.remove("active"));
+document.querySelectorAll(".screen-panel").forEach((p) => p.classList.remove("active"));
+tab.classList.add("active");
+document.getElementById(tab.dataset.screen).classList.add("active");
+});
+});
+
+function getMergedChecklist() {
+return [...DEFAULT_CHECKLIST, ...customChecklist];
+}
+
+function getVideoForKey(key, fallback) {
+return customVideos[key] || fallback;
+}
+
+// SCREEN 2: RENDER CHECKLIST + "完了" + "Need Your Help?" + AUTO-PLAYING EXPLANATION VIDEO
 function renderChecklist() {
-const today = getTodayKey();
-document.getElementById("banner-date").textContent =
-lang === "ja" ? `📅 本日のチェックリスト (${today})` : `📅 Daily Checklist (${today})`;
-
-checklistContainer.innerHTML = "";
-let total = 0;
-let completed = 0;
-
-DEFAULT_ITEMS.forEach((item) => {
-total++;
-const entry = todayChecklistData[item.id] || {};
-const isDone = Boolean(entry.done);
-if (isDone) completed++;
-
-const row = document.createElement("div");
-row.className = `checklist-item ${isDone ? "done" : ""}`;
-
-const left = document.createElement("div");
-left.className = "checklist-left";
-
-const cb = document.createElement("input");
-cb.type = "checkbox";
-cb.id = `chk_${item.id}`;
-cb.checked = isDone;
-
-const lbl = document.createElement("label");
-lbl.htmlFor = `chk_${item.id}`;
-lbl.textContent = lang === "ja" ? item.ja : item.en;
-lbl.style.cursor = "pointer";
-
-cb.addEventListener("change", async () => {
-if (!currentUid) return;
-const doneAt = cb.checked ? getTimeStr() : null;
-syncStatus.textContent = lang === "ja" ? "保存中..." : "Saving...";
-try {
-await set(ref(db, `users/${currentUid}/dailyChecklists/${today}/${item.id}`), {
-done: cb.checked,
-completedAt: doneAt,
-titleJa: item.ja,
-titleEn: item.en
-});
-await recordModLog(
-cb.checked
-? `完了 (Checked): ${item.ja} [${doneAt}]`
-: `解除 (Unchecked): ${item.ja}`
-);
-syncStatus.textContent = lang === "ja" ? "保存済み ✓" : "Saved ✓";
-} catch (err) {
-console.error(err);
-syncStatus.textContent = "Error";
-}
-});
-
-left.appendChild(cb);
-left.appendChild(lbl);
-row.appendChild(left);
-
-if (isDone && entry.completedAt) {
-const badge = document.createElement("span");
-badge.className = "done-time-badge";
-badge.textContent = `✓ ${entry.completedAt}`;
-row.appendChild(badge);
-}
-
-checklistContainer.appendChild(row);
-});
-
-Object.entries(todayAssignedData).forEach(([taskId, task]) => {
-total++;
-const isDone = Boolean(task.done);
-if (isDone) completed++;
-
-const row = document.createElement("div");
-row.className = `checklist-item ${isDone ? "done" : ""}`;
-
-const left = document.createElement("div");
-left.className = "checklist-left";
-
-const cb = document.createElement("input");
-cb.type = "checkbox";
-cb.id = `asg_${taskId}`;
-cb.checked = isDone;
-
-const lbl = document.createElement("label");
-lbl.htmlFor = `asg_${taskId}`;
-lbl.innerHTML = `${task.text} <span class="assigned-tag">Doctor Assigned</span>`;
-lbl.style.cursor = "pointer";
-
-cb.addEventListener("change", async () => {
-if (!currentUid) return;
-const doneAt = cb.checked ? getTimeStr() : null;
-syncStatus.textContent = lang === "ja" ? "保存中..." : "Saving...";
-try {
-await update(ref(db, `users/${currentUid}/assignedTasks/${today}/${taskId}`), {
-done: cb.checked,
-completedAt: doneAt
-});
-await recordModLog(
-cb.checked
-? `指示タスク完了: ${task.text} [${doneAt}]`
-: `指示タスク未完了に変更: ${task.text}`
-);
-syncStatus.textContent = lang === "ja" ? "保存済み ✓" : "Saved ✓";
-} catch (err) {
-console.error(err);
-}
-});
-
-left.appendChild(cb);
-left.appendChild(lbl);
-row.appendChild(left);
-
-if (isDone && task.completedAt) {
-const badge = document.createElement("span");
-badge.className = "done-time-badge";
-badge.textContent = `✓ ${task.completedAt}`;
-row.appendChild(badge);
-}
-
-checklistContainer.appendChild(row);
-});
-
-document.getElementById("banner-count").textContent =
-lang === "ja" ? `完了: ${completed} / ${total}` : `Completed: ${completed} / ${total}`;
-}
-
-function renderManuals(query = "") {
-const container = document.getElementById("manual-cards-container");
-const q = query.trim().toLowerCase();
-container.innerHTML = "";
-
-const list = MANUALS.filter((m) => {
-const text = `${m.key} ${m.titleJa} ${m.titleEn} ${m.summaryJa} ${m.summaryEn} ${m.stepsJa} ${m.stepsEn} ${m.toolsJa} ${m.toolsEn}`.toLowerCase();
-return text.includes(q);
-});
-
-if (list.length === 0) {
-container.innerHTML = `<p style="font-size:14px; color:var(--text-muted);">該当する処置マニュアルがありません。</p>`;
-return;
-}
-
-list.forEach((m) => {
-const card = document.createElement("div");
-card.className = "manual-card";
-
-const matchedVideos = Object.values(clinicVideosData).filter((v) =>
-`${v.title || ""} ${v.tag || ""}`.toLowerCase().includes(m.key)
-);
-
-const vidSection = matchedVideos.length > 0
-? `<div class="detail-box"><strong>🎬 関連トレーニング動画:</strong><br>` +
-matchedVideos.map((v) => `<a href="${v.url}" target="_blank" rel="noopener noreferrer" style="color:var(--teal-main);">▶ ${v.title}</a>`).join("<br>") +
-`</div>`
-: "";
-
-card.innerHTML = `
-<h3>${lang === "ja" ? m.titleJa : m.titleEn}</h3>
-<p>${lang === "ja" ? m.summaryJa : m.summaryEn}</p>
-<div class="detail-box"><strong>📋 手順 (Steps):</strong><br>${lang === "ja" ? m.stepsJa : m.stepsEn}</div>
-<div class="detail-box"><strong>🛠 必要器具 (Required Instruments):</strong><br>${lang === "ja" ? m.toolsJa : m.toolsEn}</div>
-${vidSection}
-`;
-container.appendChild(card);
-});
-}
-
-document.getElementById("manual-search").addEventListener("input", (e) => {
-renderManuals(e.target.value);
-});
-
-function renderClinicVideos() {
-const wrap = document.getElementById("clinic-videos-container");
+const wrap = document.getElementById("checklist-items-wrap");
+const lang = getActiveLanguage();
+document.getElementById("chk-date-display").textContent = `${getTodayStr()} (Auto Daily Reset)`;
 wrap.innerHTML = "";
-const entries = Object.entries(clinicVideosData);
 
-if (entries.length === 0) {
-wrap.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">クリニック動画はまだ登録されていません。</p>`;
-return;
-}
-
-entries.forEach(([vidKey, vid]) => {
-const item = document.createElement("div");
-item.className = "video-item";
-
-const left = document.createElement("div");
-left.innerHTML = `
-<div style="font-weight:700; color:var(--teal-dark); font-size:14px;">[${vid.tag || "Clinic"}] ${vid.title}</div>
-<a href="${vid.url}" target="_blank" rel="noopener noreferrer" style="font-size:13px; color:var(--teal-main); word-break:break-all;">▶ ${vid.url}</a>
-`;
-item.appendChild(left);
-
-if (isDoctor) {
-const btns = document.createElement("div");
-btns.style.display = "flex";
-btns.style.gap = "6px";
-
-const editB = document.createElement("button");
-editB.className = "btn-sm btn-edit";
-editB.textContent = "編集";
-editB.onclick = () => {
-document.getElementById("vid-edit-key").value = vidKey;
-document.getElementById("vid-title").value = vid.title;
-document.getElementById("vid-tag").value = vid.tag || "";
-document.getElementById("vid-url").value = vid.url;
-document.getElementById("btn-cancel-vid").style.display = "inline-block";
-};
-
-const delB = document.createElement("button");
-delB.className = "btn-sm btn-danger";
-delB.textContent = "削除";
-delB.onclick = async () => {
-await remove(ref(db, `clinicVideos/${vidKey}`));
-await recordModLog(`動画削除: ${vid.title}`);
-};
-
-btns.appendChild(editB);
-btns.appendChild(delB);
-item.appendChild(btns);
-}
-
-wrap.appendChild(item);
-});
-}
-
-document.getElementById("btn-save-vid").addEventListener("click", async () => {
-if (!isDoctor) return;
-const editKey = document.getElementById("vid-edit-key").value;
-const title = document.getElementById("vid-title").value.trim();
-const tag = document.getElementById("vid-tag").value.trim();
-const url = document.getElementById("vid-url").value.trim();
-if (!title || !url) return;
-
-const target = editKey ? ref(db, `clinicVideos/${editKey}`) : push(ref(db, "clinicVideos"));
-await set(target, {
-title,
-tag: tag || "General",
-url,
-updatedAt: getDateTimeStr(),
-updatedBy: currentName
-});
-await recordModLog(editKey ? `動画編集: ${title}` : `動画追加: ${title}`);
-
-document.getElementById("vid-edit-key").value = "";
-document.getElementById("vid-title").value = "";
-document.getElementById("vid-tag").value = "";
-document.getElementById("vid-url").value = "";
-document.getElementById("btn-cancel-vid").style.display = "none";
-});
-
-document.getElementById("btn-cancel-vid").addEventListener("click", () => {
-document.getElementById("vid-edit-key").value = "";
-document.getElementById("vid-title").value = "";
-document.getElementById("vid-tag").value = "";
-document.getElementById("vid-url").value = "";
-document.getElementById("btn-cancel-vid").style.display = "none";
-});
-
-saveVideoBtn.addEventListener("click", async () => {
-if (!currentUid) return;
-const url = videoUrlInput.value.trim();
-syncStatus.textContent = "保存中...";
-try {
-await set(ref(db, `users/${currentUid}/videoUrl`), url);
-await recordModLog(`個人動画URL保存: ${url}`);
-syncStatus.textContent = "保存済み ✓";
-} catch (err) {
-console.error(err);
-syncStatus.textContent = "保存エラー";
-}
-});
-
-const historyDateInput = document.getElementById("history-date");
-historyDateInput.value = getTodayKey();
-
-function renderHistoryForDate(dateStr) {
-if (!currentUid) return;
-const listEl = document.getElementById("history-day-list");
-onValue(ref(db, `users/${currentUid}/dailyChecklists/${dateStr}`), (snap) => {
-const val = snap.exists() ? snap.val() : {};
-listEl.innerHTML = "";
-DEFAULT_ITEMS.forEach((item) => {
-const rec = val[item.id];
-const done = rec && rec.done;
-const row = document.createElement("div");
-row.className = "log-row";
-row.innerHTML = `
-<span>${done ? "✅" : "⬜"} ${item.ja}</span>
-<span style="font-weight:600; color:${done ? "var(--success)" : "var(--text-muted)"};">${done ? `完了: ${rec.completedAt}` : "未完了"}</span>
-`;
-listEl.appendChild(row);
-});
-}, { onlyOnce: true });
-}
-
-historyDateInput.addEventListener("change", (e) => {
-renderHistoryForDate(e.target.value);
-});
-
-function askAiHelper() {
-const input = document.getElementById("ai-question-input");
-const win = document.getElementById("ai-chat-window");
-const q = input.value.trim();
-if (!q) return;
-
-const uBubble = document.createElement("div");
-uBubble.className = "bubble bubble-user";
-uBubble.textContent = q;
-win.appendChild(uBubble);
-input.value = "";
-
-const lq = q.toLowerCase();
-let ans = "「CR」「Set」「根治」「滅菌」「バキューム」について質問できます。「処置マニュアル・検索」タブでも全手順を確認できます。";
-
-if (lq.includes("cr") || lq.includes("レジン")) {
-ans = "CR準備：基本セット、バキューム、ロールワッテ、ボンディング材、マイクロブラシ、CRペースト、充填器、光照射器、咬合紙、研磨バー。防湿と光照射時の遮光に注意してください。";
-} else if (lq.includes("set") || lq.includes("セット") || lq.includes("補綴")) {
-ans = "Set準備：基本セット、エキスカ、技工物、コンタクトゲージ、咬合紙、練板・スパチュラ、セメント、探針、フロス。セメント練和のタイミングを合わせましょう。";
-} else if (lq.includes("根治") || lq.includes("根充") || lq.includes("endo")) {
-ans = "根治準備：ファイル、リーマー、根管長測定器、洗浄シリンジ（次亜塩素酸・オキシドール）、ペーパーポイント、ガッタパーチャ・シーラー・仮封材。";
-} else if (lq.includes("滅菌") || lq.includes("洗浄")) {
-ans = "滅菌手順：厚手グローブ着用 → 酵素洗剤浸漬 → 超音波洗浄・水洗・乾燥 → 滅菌パック封入 → オートクレーブ滅菌。";
-} else if (lq.includes("バキューム") || lq.includes("吸引")) {
-ans = "バキュームは術者の視界と吸引を妨げない位置に保ち、歯面や軟組織を傷つけないよう先端の角度に注意します。";
-}
-
-lastBotReply = ans;
-const bBubble = document.createElement("div");
-bBubble.className = "bubble bubble-bot";
-bBubble.textContent = ans;
-win.appendChild(bBubble);
-win.scrollTop = win.scrollHeight;
-}
-
-document.getElementById("ai-send-btn").addEventListener("click", askAiHelper);
-document.getElementById("ai-question-input").addEventListener("keypress", (e) => {
-if (e.key === "Enter") askAiHelper();
-});
-
-document.getElementById("ai-voice-btn").addEventListener("click", () => {
-if ("speechSynthesis" in window) {
-const utter = new SpeechSynthesisUtterance(lastBotReply);
-utter.lang = "ja-JP";
-window.speechSynthesis.cancel();
-window.speechSynthesis.speak(utter);
-}
-});
-
-document.getElementById("btn-assign-task").addEventListener("click", async () => {
-if (!isDoctor) return;
-const targetUid = document.getElementById("assign-user-select").value;
-const taskText = document.getElementById("assign-task-input").value.trim();
-if (!targetUid || !taskText) return;
-
-const today = getTodayKey();
-await set(push(ref(db, `users/${targetUid}/assignedTasks/${today}`)), {
-text: taskText,
-done: false,
-assignedBy: currentName,
-assignedAt: getTimeStr()
-});
-await recordModLog(`タスク割り当て: ${taskText}`);
-document.getElementById("assign-task-input").value = "";
-alert("タスクを割り当てました！");
-});
-
-function renderDoctorPanel() {
-if (!isDoctor) return;
-const today = getTodayKey();
-const selectEl = document.getElementById("assign-user-select");
-const reportEl = document.getElementById("doc-report-list");
-selectEl.innerHTML = "";
-reportEl.innerHTML = "";
-
-let staffCount = 0;
-let doneTotal = 0;
-let pendingTotal = 0;
-
-Object.entries(allUsersData).forEach(([uid, u]) => {
-const name = (u.profile && u.profile.displayName) || uid.slice(0, 6);
-staffCount++;
-
-const opt = document.createElement("option");
-opt.value = uid;
-opt.textContent = name;
-selectEl.appendChild(opt);
-
-const dayMap = (u.dailyChecklists && u.dailyChecklists[today]) || {};
-const asgMap = (u.assignedTasks && u.assignedTasks[today]) || {};
-
-let uDone = 0;
-let uPending = 0;
-let lines = "";
-
-DEFAULT_ITEMS.forEach((it) => {
-const rec = dayMap[it.id];
-if (rec && rec.done) {
-uDone++;
-doneTotal++;
-lines += `<div style="font-size:12px; color:var(--success);">✓ ${it.ja} (${rec.completedAt})</div>`;
-} else {
-uPending++;
-pendingTotal++;
-lines += `<div style="font-size:12px; color:var(--text-muted);">・ ${it.ja} (未完了)</div>`;
-}
-});
-
-Object.values(asgMap).forEach((t) => {
-if (t.done) {
-uDone++;
-doneTotal++;
-lines += `<div style="font-size:12px; color:var(--success);">✓ [指示] ${t.text} (${t.completedAt})</div>`;
-} else {
-uPending++;
-pendingTotal++;
-lines += `<div style="font-size:12px; color:var(--warning);">・ [指示] ${t.text} (未完了)</div>`;
-}
-});
+const items = getMergedChecklist();
+items.forEach((item) => {
+const rec = userTodayChecks[item.id] || {};
+const done = Boolean(rec.done);
+const videoUrl = getVideoForKey(item.id, item.video);
 
 const card = document.createElement("div");
-card.className = "manual-card";
-card.style.background = "#ffffff";
+card.className = "task-card";
+
+const titleText = lang === "en" ? item.en : lang === "si" ? item.si : item.jp;
+const subText = lang === "en" ? item.jp : item.en;
+
 card.innerHTML = `
-<h3>👤 ${name} （完了: ${uDone} / 未完了: ${uPending}）</h3>
-<div style="margin-top:6px;">${lines}</div>
+<div class="task-top">
+<div class="task-check-wrap">
+<input type="checkbox" id="cb_${item.id}" ${done ? "checked" : ""} />
+<div>
+<div class="task-title-jp" style="${done ? "text-decoration:line-through; color:#64748b;" : ""}">${titleText}</div>
+<div class="task-title-en">${subText} ${done && rec.time ? `• ✓ ${rec.time}` : ""}</div>
+</div>
+</div>
+<div class="task-actions">
+<button type="button" class="btn-done-pill" id="done_btn_${item.id}">完了</button>
+<button type="button" class="btn-help" id="help_btn_${item.id}">Need Your Help?</button>
+</div>
+</div>
+<div class="help-drawer" id="drawer_${item.id}">
+<p><strong>💡 解説 / Explanation:</strong> ${item.help}</p>
+<div class="video-embed-box" id="vid_box_${item.id}"></div>
+</div>
 `;
-reportEl.appendChild(card);
-});
 
-document.getElementById("doc-staff-count").textContent = staffCount;
-document.getElementById("doc-done-count").textContent = doneTotal;
-document.getElementById("doc-pending-count").textContent = pendingTotal;
+wrap.appendChild(card);
+
+const toggleComplete = async (targetState) => {
+if (!currentUid) return;
+const timeNow = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+await set(ref(db, `users/${currentUid}/daily/${getTodayKey()}/${item.id}`), {
+done: targetState,
+time: targetState ? timeNow : null
+});
+};
+
+card.querySelector(`#cb_${item.id}`).addEventListener("change", (e) => toggleComplete(e.target.checked));
+card.querySelector(`#done_btn_${item.id}`).addEventListener("click", () => toggleComplete(true));
+
+card.querySelector(`#help_btn_${item.id}`).addEventListener("click", () => {
+const drawer = card.querySelector(`#drawer_${item.id}`);
+const vidBox = card.querySelector(`#vid_box_${item.id}`);
+const isOpen = drawer.classList.toggle("open");
+vidBox.innerHTML = isOpen ? getVideoEmbedHtml(videoUrl) : "";
+});
+});
 }
 
-authForm.addEventListener("submit", async (e) => {
+// SCREEN 3: TREATMENT EXPLANATIONS + SEARCH + DETAIL SCREEN
+function renderTreatments(filterText = "") {
+const grid = document.getElementById("treatment-grid-wrap");
+const q = filterText.trim().toLowerCase();
+grid.innerHTML = "";
+
+const matches = TREATMENTS.filter((t) =>
+`${t.key} ${t.jp} ${t.en} ${t.si} ${t.desc} ${t.steps}`.toLowerCase().includes(q)
+);
+
+matches.forEach((t) => {
+const card = document.createElement("div");
+card.className = "treat-card";
+card.innerHTML = `
+<div class="treat-art">${t.icon}</div>
+<div class="treat-name-jp">${t.jp}</div>
+<div class="treat-name-en">${t.en}</div>
+`;
+card.addEventListener("click", () => {
+const detailBox = document.getElementById("treatment-detail-box");
+document.getElementById("detail-treat-title").textContent = `${t.icon} ${t.jp} (${t.en})`;
+document.getElementById("detail-treat-desc").textContent = t.desc;
+document.getElementById("detail-treat-steps").textContent = t.steps;
+const vidUrl = getVideoForKey(t.key, t.video);
+document.getElementById("detail-treat-video").innerHTML = getVideoEmbedHtml(vidUrl);
+detailBox.classList.add("active");
+detailBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+grid.appendChild(card);
+});
+}
+
+document.getElementById("treatment-search-input").addEventListener("input", (e) => {
+renderTreatments(e.target.value);
+});
+
+document.getElementById("close-detail-btn").addEventListener("click", () => {
+document.getElementById("treatment-detail-box").classList.remove("active");
+document.getElementById("detail-treat-video").innerHTML = "";
+});
+
+// SCREEN 4: DOCTOR & ADMIN DASHBOARD + ANALYSIS + MANAGE CHECKLIST & VIDEOS
+function renderDoctorDashboard() {
+if (!isStaffAdmin) return;
+const today = getTodayKey();
+const items = getMergedChecklist();
+const totalPossiblePerUser = Math.max(items.length, 1);
+
+const staffListEl = document.getElementById("doc-staff-list");
+const chartEl = document.getElementById("doc-bar-chart");
+staffListEl.innerHTML = "";
+chartEl.innerHTML = "";
+
+let sumPct = 0;
+let userCount = 0;
+
+Object.entries(allUsers).forEach(([uid, uData]) => {
+const name = (uData.profile && uData.profile.displayName) || uid.slice(0, 6);
+const dayMap = (uData.daily && uData.daily[today]) || {};
+const doneCnt = items.filter((it) => dayMap[it.id] && dayMap[it.id].done).length;
+const pct = Math.round((doneCnt / totalPossiblePerUser) * 100);
+
+sumPct += pct;
+userCount++;
+
+const row = document.createElement("div");
+row.className = "staff-row";
+row.innerHTML = `<span>👤 <strong>${name}</strong> (${doneCnt}/${items.length})</span><span style="font-weight:800; color:var(--teal-main);">${pct}%</span>`;
+staffListEl.appendChild(row);
+
+const col = document.createElement("div");
+col.className = "bar-col";
+col.innerHTML = `<div class="bar-fill" style="height:${Math.max(pct, 8)}%;"></div><span>${name.slice(0, 5)}</span>`;
+chartEl.appendChild(col);
+});
+
+const avgRate = userCount > 0 ? Math.round(sumPct / userCount) : 0;
+document.getElementById("doc-rate-text").textContent = `${avgRate}%`;
+document.getElementById("doc-rate-ring").style.background =
+`conic-gradient(var(--teal-main) 0% ${avgRate}%, #e2e8f0 ${avgRate}% 100%)`;
+
+// Manage Custom Tasks (Add / Remove)
+const manageWrap = document.getElementById("doc-manage-tasks-list");
+manageWrap.innerHTML = "";
+customChecklist.forEach((cItem) => {
+const r = document.createElement("div");
+r.className = "staff-row";
+r.innerHTML = `<span>${cItem.jp} / ${cItem.en}</span>`;
+const delBtn = document.createElement("button");
+delBtn.className = "btn-mini";
+delBtn.style.color = "#dc2626";
+delBtn.textContent = "− 削除 (Remove)";
+delBtn.onclick = async () => {
+await remove(ref(db, `clinicSettings/customChecklist/${cItem.id}`));
+};
+r.appendChild(delBtn);
+manageWrap.appendChild(r);
+});
+
+// Manage Custom Videos (Add / Delete)
+const vidListWrap = document.getElementById("doc-videos-list");
+vidListWrap.innerHTML = "";
+Object.entries(customVideos).forEach(([k, vUrl]) => {
+const r = document.createElement("div");
+r.className = "staff-row";
+r.innerHTML = `<span style="word-break:break-all;">🎬 <strong>${k}</strong>: ${vUrl}</span>`;
+const delBtn = document.createElement("button");
+delBtn.className = "btn-mini";
+delBtn.style.color = "#dc2626";
+delBtn.textContent = "削除 (Delete)";
+delBtn.onclick = async () => {
+await remove(ref(db, `clinicSettings/customVideos/${k}`));
+};
+r.appendChild(delBtn);
+vidListWrap.appendChild(r);
+});
+}
+
+document.getElementById("btn-add-chk-task").addEventListener("click", async () => {
+if (!isStaffAdmin) return;
+const jp = document.getElementById("new-chk-jp").value.trim();
+const en = document.getElementById("new-chk-en").value.trim() || jp;
+if (!jp) return;
+await set(push(ref(db, "clinicSettings/customChecklist")), {
+jp,
+en,
+si: jp,
+help: "管理者によって追加されたチェック項目です。",
+video: "https://www.w3schools.com/html/mov_bbb.mp4"
+});
+document.getElementById("new-chk-jp").value = "";
+document.getElementById("new-chk-en").value = "";
+});
+
+document.getElementById("btn-doc-save-vid").addEventListener("click", async () => {
+if (!isStaffAdmin) return;
+const targetKey = document.getElementById("doc-vid-target-key").value;
+const url = document.getElementById("doc-vid-url").value.trim();
+if (!url) return;
+await set(ref(db, `clinicSettings/customVideos/${targetKey}`), url);
+document.getElementById("doc-vid-url").value = "";
+});
+
+// CUTE AI ASSISTANT POPUP
+document.getElementById("ai-fab-btn").addEventListener("click", () => {
+document.getElementById("ai-modal-box").classList.toggle("open");
+});
+document.getElementById("ai-close-btn").addEventListener("click", () => {
+document.getElementById("ai-modal-box").classList.remove("open");
+});
+
+function sendAiMsg() {
+const inp = document.getElementById("ai-input-box");
+const box = document.getElementById("ai-chat-msgs");
+const txt = inp.value.trim();
+if (!txt) return;
+
+box.innerHTML += `<div class="ai-msg user">${txt}</div>`;
+inp.value = "";
+
+const low = txt.toLowerCase();
+let reply = "虫歯治療（CR）、歯石除去、抜歯説明、根管治療、パッキング・滅菌について案内できます！";
+if (low.includes("パッキング") || low.includes("pack")) {
+reply = "器具のパッキングは、洗浄・乾燥後にパウチへ入れ、空気を抜いてヒートシーラーでしっかり密封します。";
+} else if (low.includes("滅菌") || low.includes("autoclave")) {
+reply = "滅菌器はインジケーターの色変化とサイクル完了を確認してから取り出してください。";
+} else if (low.includes("虫歯") || low.includes("cr")) {
+reply = "虫歯治療では防湿とライト照射時の遮光、必要器具（基本セット・ボンディング・CR・光照射器）の準備が大切です。";
+} else if (low.includes("根管") || low.includes("endo")) {
+reply = "根管治療ではファイル・根管長測定器・洗浄液・ペーパーポイントを手際よく準備します。";
+}
+
+box.innerHTML += `<div class="ai-msg bot">${reply}</div>`;
+box.scrollTop = box.scrollHeight;
+}
+
+document.getElementById("ai-send-btn").addEventListener("click", sendAiMsg);
+document.getElementById("ai-input-box").addEventListener("keypress", (e) => {
+if (e.key === "Enter") sendAiMsg();
+});
+
+// AUTH SUBMIT (NAME + BIRTHDAY PW)
+document.getElementById("login-form").addEventListener("submit", async (e) => {
 e.preventDefault();
-clearError();
+const msgBox = document.getElementById("auth-msg");
+msgBox.style.display = "none";
 
-const rawName = nameInput.value.trim();
-const bdayPass = bdayInput.value.trim();
+const nameVal = document.getElementById("login-name").value.trim();
+const pwVal = document.getElementById("login-pw").value.trim();
 
-if (!rawName) {
-showError("名前を入力してください。");
+if (!nameVal || pwVal.length < 6) {
+msgBox.style.display = "block";
+msgBox.textContent = "名前と生年月日（6文字以上）を入力してください。";
 return;
 }
-if (bdayPass.length < 6) {
-showError("生年月日（パスワード）は6文字以上で入力してください。");
-return;
-}
 
-const syntheticEmail = nameToEmail(rawName);
-authSubmit.disabled = true;
-authSubmit.textContent = mode === "register" ? "登録中..." : "ログイン中...";
-
+const email = nameToEmail(nameVal);
 try {
-if (mode === "register") {
-const cred = await createUserWithEmailAndPassword(auth, syntheticEmail, bdayPass);
-const role = rawName.toLowerCase().includes("doctor") || rawName.toLowerCase().includes("admin") ? "doctor" : "assistant";
-await set(ref(db, `users/${cred.user.uid}/profile`), {
-displayName: rawName,
-role,
-createdAt: Date.now()
-});
+if (authMode === "register") {
+const cred = await createUserWithEmailAndPassword(auth, email, pwVal);
+const role = (nameVal.toLowerCase().includes("doctor") || nameVal.toLowerCase().includes("admin")) ? "doctor" : "assistant";
+await set(ref(db, `users/${cred.user.uid}/profile`), { displayName: nameVal, role });
 } else {
-await signInWithEmailAndPassword(auth, syntheticEmail, bdayPass);
+await signInWithEmailAndPassword(auth, email, pwVal);
 }
 } catch (err) {
-console.error(err);
-const code = err.code || "";
-if (code === "auth/email-already-in-use") {
-showError("この名前はすでに登録されています。「ログイン」タブからログインしてください。");
-} else if (code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password") {
-showError("名前または生年月日が一致しません。まだ登録していない場合は「新規登録」タブから登録してください。");
-} else if (code === "auth/weak-password") {
-showError("生年月日（パスワード）は6文字以上にしてください。");
-} else if (code === "auth/network-request-failed") {
-showError("ネットワーク接続を確認してください。");
-} else {
-showError(`エラーが発生しました (${code || err.message})`);
-}
-} finally {
-authSubmit.disabled = false;
-setMode(mode);
+msgBox.style.display = "block";
+msgBox.textContent = "ログインまたは登録に失敗しました。名前と生年月日（6文字以上）を確認してください。";
 }
 });
 
-btnLogout.addEventListener("click", async () => {
-await signOut(auth);
-});
+document.getElementById("btn-app-logout").addEventListener("click", () => signOut(auth));
 
 onAuthStateChanged(auth, async (user) => {
-unsubs.forEach((u) => u());
-unsubs = [];
+listeners.forEach((fn) => fn());
+listeners = [];
 
 if (user) {
 currentUid = user.uid;
-authScreen.style.display = "none";
-appScreen.style.display = "block";
+document.getElementById("auth-screen").style.display = "none";
+document.getElementById("main-app").style.display = "block";
 
-const emailPrefix = user.email.split("@")[0];
-let profileName = nameInput.value.trim() || emailPrefix;
-let profileRole = "assistant";
+let dispName = document.getElementById("login-name").value.trim() || user.email.split("@")[0];
+let role = "assistant";
 
 try {
-const profSnap = await get(ref(db, `users/${currentUid}/profile`));
-if (profSnap.exists()) {
-const p = profSnap.val();
-if (p.displayName) profileName = p.displayName;
-if (p.role) profileRole = p.role;
+const snap = await get(ref(db, `users/${currentUid}/profile`));
+if (snap.exists()) {
+dispName = snap.val().displayName || dispName;
+role = snap.val().role || role;
 } else {
-await set(ref(db, `users/${currentUid}/profile`), {
-displayName: profileName,
-role: profileName.toLowerCase().includes("doctor") || profileName.toLowerCase().includes("admin") ? "doctor" : "assistant",
-createdAt: Date.now()
-});
+role = (dispName.toLowerCase().includes("doctor") || dispName.toLowerCase().includes("admin")) ? "doctor" : "assistant";
+await set(ref(db, `users/${currentUid}/profile`), { displayName: dispName, role });
 }
-} catch (e) {
-console.error("Profile load error:", e);
-}
+} catch (e) {}
 
-currentName = profileName;
-isDoctor = profileRole === "doctor" || currentName.toLowerCase().includes("doctor") || currentName.toLowerCase().includes("admin");
+currentName = dispName;
+isStaffAdmin = role === "doctor" || role === "admin" || currentName.toLowerCase().includes("doctor") || currentName.toLowerCase().includes("admin");
 
-currentUserLabel.textContent = `ユーザー: ${currentName} ${isDoctor ? "(Doctor/Admin)" : ""}`;
-syncStatus.textContent = "同期中...";
+document.getElementById("header-user-info").textContent = `${currentName} (${isStaffAdmin ? "Doctor / Admin" : "Assistant"})`;
+document.getElementById("tab-scr-doctor").style.display = isStaffAdmin ? "inline-block" : "none";
 
-document.getElementById("tab-doctor").style.display = isDoctor ? "inline-block" : "none";
-document.getElementById("doctor-video-panel").style.display = isDoctor ? "block" : "none";
-
-const today = getTodayKey();
-
-unsubs.push(onValue(ref(db, `users/${currentUid}/dailyChecklists/${today}`), (snap) => {
-todayChecklistData = snap.exists() ? snap.val() : {};
+listeners.push(onValue(ref(db, "clinicSettings/customChecklist"), (snap) => {
+customChecklist = snap.exists() ? Object.entries(snap.val()).map(([id, v]) => ({ id, ...v })) : [];
 renderChecklist();
-renderHistoryForDate(historyDateInput.value);
-syncStatus.textContent = "同期済み ✓";
+renderDoctorDashboard();
 }));
 
-unsubs.push(onValue(ref(db, `users/${currentUid}/assignedTasks/${today}`), (snap) => {
-todayAssignedData = snap.exists() ? snap.val() : {};
+listeners.push(onValue(ref(db, "clinicSettings/customVideos"), (snap) => {
+customVideos = snap.exists() ? snap.val() : {};
+renderChecklist();
+renderDoctorDashboard();
+}));
+
+listeners.push(onValue(ref(db, `users/${currentUid}/daily/${getTodayKey()}`), (snap) => {
+userTodayChecks = snap.exists() ? snap.val() : {};
 renderChecklist();
 }));
 
-unsubs.push(onValue(ref(db, `users/${currentUid}/videoUrl`), (snap) => {
-const url = snap.exists() ? snap.val() : "";
-videoUrlInput.value = url;
-if (url) {
-savedVideoDisplay.innerHTML = `保存済み: <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
-} else {
-savedVideoDisplay.textContent = "保存された動画URLはありません。";
-}
-}));
-
-unsubs.push(onValue(ref(db, "clinicVideos"), (snap) => {
-clinicVideosData = snap.exists() ? snap.val() : {};
-renderClinicVideos();
-renderManuals(document.getElementById("manual-search").value);
-}));
-
-unsubs.push(onValue(ref(db, `users/${currentUid}/modLogs`), (snap) => {
-const logEl = document.getElementById("history-mod-list");
-logEl.innerHTML = "";
-if (!snap.exists()) {
-logEl.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">変更ログはまだありません。</p>`;
-return;
-}
-const logs = Object.values(snap.val()).reverse().slice(0, 30);
-logs.forEach((l) => {
-const r = document.createElement("div");
-r.className = "log-row";
-r.innerHTML = `<span>${l.action}</span><span style="color:var(--text-muted);">${l.time}</span>`;
-logEl.appendChild(r);
-});
-}));
-
-if (isDoctor) {
-unsubs.push(onValue(ref(db, "users"), (snap) => {
-allUsersData = snap.exists() ? snap.val() : {};
-renderDoctorPanel();
+if (isStaffAdmin) {
+listeners.push(onValue(ref(db, "users"), (snap) => {
+allUsers = snap.exists() ? snap.val() : {};
+renderDoctorDashboard();
 }));
 }
 
-renderManuals();
+renderChecklist();
+renderTreatments();
 } else {
 currentUid = null;
-isDoctor = false;
-appScreen.style.display = "none";
-authScreen.style.display = "flex";
+isStaffAdmin = false;
+document.getElementById("main-app").style.display = "none";
+document.getElementById("auth-screen").style.display = "flex";
 }
 });
 </script>
 </body>
 </html>
+
