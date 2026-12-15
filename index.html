@@ -116,7 +116,7 @@ margin-bottom: 6px;
 color: var(--text-main);
 }
 
-.form-group input {
+.form-group input, .form-group select {
 width: 100%;
 padding: 11px 13px;
 border: 1.5px solid var(--border-color);
@@ -124,9 +124,10 @@ border-radius: 10px;
 font-size: 15px;
 outline: none;
 transition: border-color 0.2s;
+background: #ffffff;
 }
 
-.form-group input:focus {
+.form-group input:focus, .form-group select:focus {
 border-color: var(--teal-main);
 }
 
@@ -272,9 +273,30 @@ box-shadow: 0 4px 16px rgba(15, 92, 110, 0.06);
 display: block;
 }
 
+.date-bar {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+margin-bottom: 14px;
+padding: 10px 12px;
+background: var(--teal-light);
+border-radius: 10px;
+}
+
+.date-bar input[type="date"] {
+padding: 6px 10px;
+border: 1px solid var(--border-color);
+border-radius: 8px;
+font-size: 14px;
+background: #ffffff;
+}
+
 .checklist-item {
 display: flex;
 align-items: center;
+justify-content: space-between;
 gap: 12px;
 padding: 12px;
 border-bottom: 1px solid #e2e8f0;
@@ -283,6 +305,13 @@ font-size: 15px;
 
 .checklist-item:last-child {
 border-bottom: none;
+}
+
+.checklist-left {
+display: flex;
+align-items: center;
+gap: 12px;
+flex: 1;
 }
 
 .checklist-item input[type="checkbox"] {
@@ -295,6 +324,26 @@ cursor: pointer;
 .checklist-item.done label {
 text-decoration: line-through;
 color: var(--text-muted);
+}
+
+.time-badge {
+font-size: 12px;
+color: var(--success);
+background: #f0fdfa;
+border: 1px solid #99f6e4;
+padding: 3px 8px;
+border-radius: 999px;
+white-space: nowrap;
+}
+
+.assigned-tag {
+font-size: 11px;
+color: var(--teal-dark);
+background: var(--teal-light);
+padding: 2px 7px;
+border-radius: 6px;
+margin-left: 6px;
+font-weight: 600;
 }
 
 .manual-card {
@@ -331,6 +380,24 @@ border-radius: 8px;
 margin: 8px 0 12px;
 font-size: 14px;
 }
+
+.assign-box {
+border: 1px solid #e2e8f0;
+border-radius: 12px;
+padding: 16px;
+background: #f8fafc;
+margin-bottom: 18px;
+}
+
+.assigned-list-item {
+padding: 10px 12px;
+border-bottom: 1px solid #e2e8f0;
+font-size: 14px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+}
 </style>
 </head>
 <body>
@@ -355,7 +422,7 @@ font-size: 14px;
 <input
 type="text"
 id="user-name"
-placeholder="例: vinoli"
+placeholder="例: vinoli または doctor"
 autocomplete="username"
 required
 />
@@ -397,11 +464,18 @@ required
 <button type="button" class="nav-tab active" data-target="panel-checklist">日常チェックリスト</button>
 <button type="button" class="nav-tab" data-target="panel-manual">処置マニュアル</button>
 <button type="button" class="nav-tab" data-target="panel-video">動画メモ</button>
+<button type="button" class="nav-tab" id="tab-doctor" data-target="panel-doctor" style="display:none;">院長管理（タスク付与）</button>
 </nav>
 
 <main class="container">
 <section id="panel-checklist" class="panel active">
-<h3 style="margin-bottom: 12px; color: var(--teal-dark);">基本業務チェックリスト（自動保存）</h3>
+<div class="date-bar">
+<div>
+<strong style="color: var(--teal-dark);">対象日（履歴切替）:</strong>
+<input type="date" id="checklist-date" />
+</div>
+<span id="progress-summary" style="font-size: 13px; font-weight: 600; color: var(--teal-dark);">完了: 0 / 5</span>
+</div>
 <div id="checklist-container"></div>
 </section>
 
@@ -430,6 +504,24 @@ required
 <p id="saved-video-display" style="margin-top: 12px; font-size: 14px; word-break: break-all;"></p>
 </div>
 </section>
+
+<section id="panel-doctor" class="panel">
+<h3 style="margin-bottom: 10px; color: var(--teal-dark);">アシスタントへタスク付与</h3>
+<div class="assign-box">
+<div class="form-group">
+<label for="assign-target-name">対象アシスタント名（例: vinoli）</label>
+<input type="text" id="assign-target-name" placeholder="例: vinoli" />
+</div>
+<div class="form-group">
+<label for="assign-task-text">追加タスク内容</label>
+<input type="text" id="assign-task-text" placeholder="例: 根管治療トレーの補充を確認" />
+</div>
+<button type="button" id="btn-assign-task" class="btn-primary" style="width: auto; padding: 9px 20px;">タスクを追加</button>
+<p id="assign-status" style="margin-top: 8px; font-size: 13px; color: var(--success);"></p>
+</div>
+<h4 style="margin-bottom: 8px; color: var(--teal-dark);">付与済みタスク一覧</h4>
+<div id="assigned-tasks-list"></div>
+</section>
 </main>
 </div>
 
@@ -447,11 +539,12 @@ import {
 getDatabase,
 ref,
 set,
+push,
 onValue
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
-apiKey: "AIzaSyBgS5Yh5F9ckmm2coqSpGmR67WOdGssrSs",
+apiKey: "AIzaSyBgS5Yh5f9ckmm2coqSpGmR67W0dGssrSs",
 authDomain: "dental-assistant-app-c5280.firebaseapp.com",
 databaseURL: "https://dental-assistant-app-c5280-default-rtdb.asia-southeast1.firebasedatabase.app",
 projectId: "dental-assistant-app-c5280",
@@ -472,16 +565,44 @@ const DEFAULT_ITEMS = [
 { id: "item_5", text: "診療後の片付け・洗浄・滅菌処理" }
 ];
 
+function getTodayStr() {
+const now = new Date();
+const y = now.getFullYear();
+const m = String(now.getMonth() + 1).padStart(2, "0");
+const d = String(now.getDate()).padStart(2, "0");
+return `${y}-${m}-${d}`;
+}
+
+function getNowTimeStr() {
+const now = new Date();
+const hh = String(now.getHours()).padStart(2, "0");
+const mm = String(now.getMinutes()).padStart(2, "0");
+return `${hh}:${mm} 完了`;
+}
+
+function sanitizeKey(rawName) {
+return (rawName || "user")
+.trim()
+.toLowerCase()
+.replace(/[^a-z0-9._-]/g, "_");
+}
+
 let mode = "login";
 let currentUid = null;
-let currentChecklistState = {};
-let dbUnsubscribeChecklist = null;
+let currentUserKey = "";
+let isDoctor = false;
+let selectedDate = getTodayStr();
+let currentDayState = {};
+let doctorAssignedForUser = [];
+let dbUnsubscribeDay = null;
 let dbUnsubscribeVideo = null;
+let dbUnsubscribeAssigned = null;
 
 const authScreen = document.getElementById("auth-screen");
 const appScreen = document.getElementById("app-screen");
 const tabLogin = document.getElementById("tab-login");
 const tabRegister = document.getElementById("tab-register");
+const tabDoctor = document.getElementById("tab-doctor");
 const authForm = document.getElementById("auth-form");
 const nameInput = document.getElementById("user-name");
 const bdayInput = document.getElementById("user-bday");
@@ -490,17 +611,22 @@ const authError = document.getElementById("auth-error");
 const currentUserLabel = document.getElementById("current-user-label");
 const syncStatus = document.getElementById("sync-status");
 const btnLogout = document.getElementById("btn-logout");
+const checklistDateInput = document.getElementById("checklist-date");
+const progressSummary = document.getElementById("progress-summary");
 const checklistContainer = document.getElementById("checklist-container");
 const videoUrlInput = document.getElementById("video-url-input");
 const saveVideoBtn = document.getElementById("save-video-btn");
 const savedVideoDisplay = document.getElementById("saved-video-display");
+const assignTargetNameInput = document.getElementById("assign-target-name");
+const assignTaskTextInput = document.getElementById("assign-task-text");
+const btnAssignTask = document.getElementById("btn-assign-task");
+const assignStatus = document.getElementById("assign-status");
+const assignedTasksList = document.getElementById("assigned-tasks-list");
+
+checklistDateInput.value = selectedDate;
 
 function nameToEmail(rawName) {
-const cleaned = rawName
-.trim()
-.toLowerCase()
-.replace(/[^a-z0-9._-]/g, "_");
-const safeId = cleaned || "user";
+const safeId = sanitizeKey(rawName) || "user";
 return `${safeId}@smartdental.local`;
 }
 
@@ -542,14 +668,33 @@ document.getElementById(btn.dataset.target).classList.add("active");
 });
 });
 
-function renderChecklist(stateObj = {}) {
-currentChecklistState = stateObj || {};
+function getCombinedItems() {
+const custom = doctorAssignedForUser.map((t) => ({
+id: t.id,
+text: t.text,
+fromDoctor: true
+}));
+return [...DEFAULT_ITEMS, ...custom];
+}
+
+function renderChecklist() {
+const items = getCombinedItems();
+currentDayState = currentDayState || {};
 checklistContainer.innerHTML = "";
 
-DEFAULT_ITEMS.forEach((item) => {
-const checked = Boolean(currentChecklistState[item.id]);
+let doneCount = 0;
+
+items.forEach((item) => {
+const entry = currentDayState[item.id];
+const checked = typeof entry === "object" ? Boolean(entry?.done) : Boolean(entry);
+const completedAt = typeof entry === "object" ? (entry?.completedAt || "") : "";
+if (checked) doneCount += 1;
+
 const row = document.createElement("div");
 row.className = `checklist-item ${checked ? "done" : ""}`;
+
+const left = document.createElement("div");
+left.className = "checklist-left";
 
 const cb = document.createElement("input");
 cb.type = "checkbox";
@@ -560,15 +705,24 @@ const lbl = document.createElement("label");
 lbl.htmlFor = item.id;
 lbl.textContent = item.text;
 lbl.style.cursor = "pointer";
-lbl.style.flex = "1";
+
+if (item.fromDoctor) {
+const tag = document.createElement("span");
+tag.className = "assigned-tag";
+tag.textContent = "院長指示";
+lbl.appendChild(tag);
+}
 
 cb.addEventListener("change", async () => {
 if (!currentUid) return;
-currentChecklistState[item.id] = cb.checked;
-row.classList.toggle("done", cb.checked);
+const nowTime = cb.checked ? getNowTimeStr() : "";
+currentDayState[item.id] = {
+done: cb.checked,
+completedAt: nowTime
+};
 syncStatus.textContent = "保存中...";
 try {
-await set(ref(db, `users/${currentUid}/checklist`), currentChecklistState);
+await set(ref(db, `users/${currentUid}/dailyTasks/${selectedDate}`), currentDayState);
 syncStatus.textContent = "保存済み ✓";
 } catch (err) {
 console.error(err);
@@ -576,11 +730,71 @@ syncStatus.textContent = "保存エラー";
 }
 });
 
-row.appendChild(cb);
-row.appendChild(lbl);
+left.appendChild(cb);
+left.appendChild(lbl);
+row.appendChild(left);
+
+if (checked && completedAt) {
+const badge = document.createElement("span");
+badge.className = "time-badge";
+badge.textContent = completedAt;
+row.appendChild(badge);
+}
+
 checklistContainer.appendChild(row);
 });
+
+progressSummary.textContent = `完了: ${doneCount} / ${items.length}`;
 }
+
+function subscribeToSelectedDate() {
+if (dbUnsubscribeDay) {
+dbUnsubscribeDay();
+dbUnsubscribeDay = null;
+}
+if (!currentUid) return;
+
+const dayRef = ref(db, `users/${currentUid}/dailyTasks/${selectedDate}`);
+dbUnsubscribeDay = onValue(dayRef, (snap) => {
+currentDayState = snap.exists() ? snap.val() : {};
+renderChecklist();
+syncStatus.textContent = "同期済み ✓";
+});
+}
+
+checklistDateInput.addEventListener("change", () => {
+selectedDate = checklistDateInput.value || getTodayStr();
+subscribeToSelectedDate();
+});
+
+btnAssignTask.addEventListener("click", async () => {
+if (!currentUid || !isDoctor) return;
+const targetRaw = assignTargetNameInput.value.trim();
+const taskText = assignTaskTextInput.value.trim();
+const targetKey = sanitizeKey(targetRaw);
+
+if (!targetKey || !taskText) {
+assignStatus.style.color = "var(--danger)";
+assignStatus.textContent = "アシスタント名とタスク内容の両方を入力してください。";
+return;
+}
+
+try {
+const listRef = ref(db, `assignedTasks/${targetKey}`);
+await push(listRef, {
+text: taskText,
+assignedBy: currentUserKey,
+createdAt: Date.now()
+});
+assignTaskTextInput.value = "";
+assignStatus.style.color = "var(--success)";
+assignStatus.textContent = `${targetKey} にタスクを追加しました ✓`;
+} catch (err) {
+console.error(err);
+assignStatus.style.color = "var(--danger)";
+assignStatus.textContent = "タスク追加エラーが発生しました。";
+}
+});
 
 saveVideoBtn.addEventListener("click", async () => {
 if (!currentUid) return;
@@ -650,29 +864,61 @@ await signOut(auth);
 });
 
 onAuthStateChanged(auth, (user) => {
-if (dbUnsubscribeChecklist) {
-dbUnsubscribeChecklist();
-dbUnsubscribeChecklist = null;
-}
-if (dbUnsubscribeVideo) {
-dbUnsubscribeVideo();
-dbUnsubscribeVideo = null;
-}
+if (dbUnsubscribeDay) { dbUnsubscribeDay(); dbUnsubscribeDay = null; }
+if (dbUnsubscribeVideo) { dbUnsubscribeVideo(); dbUnsubscribeVideo = null; }
+if (dbUnsubscribeAssigned) { dbUnsubscribeAssigned(); dbUnsubscribeAssigned = null; }
 
 if (user) {
 currentUid = user.uid;
+const rawName = nameInput.value.trim() || user.email.split("@")[0];
+currentUserKey = sanitizeKey(rawName);
+isDoctor = currentUserKey === "doctor" || currentUserKey === "admin";
+
 authScreen.style.display = "none";
 appScreen.style.display = "block";
+currentUserLabel.textContent = `ユーザー: ${rawName}${isDoctor ? "（院長）" : ""}`;
+tabDoctor.style.display = isDoctor ? "inline-block" : "none";
 
-const displayName = nameInput.value.trim() || user.email.split("@")[0];
-currentUserLabel.textContent = `ユーザー: ${displayName}`;
+selectedDate = getTodayStr();
+checklistDateInput.value = selectedDate;
 syncStatus.textContent = "同期中...";
 
-const checklistRef = ref(db, `users/${currentUid}/checklist`);
-dbUnsubscribeChecklist = onValue(checklistRef, (snap) => {
-renderChecklist(snap.exists() ? snap.val() : {});
-syncStatus.textContent = "同期済み ✓";
+const assignedRef = ref(db, `assignedTasks/${currentUserKey}`);
+dbUnsubscribeAssigned = onValue(assignedRef, (snap) => {
+doctorAssignedForUser = [];
+if (snap.exists()) {
+const val = snap.val();
+Object.entries(val).forEach(([pushKey, taskObj]) => {
+doctorAssignedForUser.push({
+id: `assigned_${pushKey}`,
+text: taskObj.text
 });
+});
+}
+renderChecklist();
+});
+
+if (isDoctor) {
+const allAssignedRef = ref(db, "assignedTasks");
+onValue(allAssignedRef, (snap) => {
+assignedTasksList.innerHTML = "";
+if (!snap.exists()) {
+assignedTasksList.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">付与されたタスクはありません。</p>`;
+return;
+}
+const data = snap.val();
+Object.entries(data).forEach(([targetUser, tasksObj]) => {
+Object.values(tasksObj || {}).forEach((t) => {
+const div = document.createElement("div");
+div.className = "assigned-list-item";
+div.innerHTML = `<span><strong>${targetUser}</strong>: ${t.text}</span>`;
+assignedTasksList.appendChild(div);
+});
+});
+});
+}
+
+subscribeToSelectedDate();
 
 const videoRef = ref(db, `users/${currentUid}/videoUrl`);
 dbUnsubscribeVideo = onValue(videoRef, (snap) => {
@@ -686,13 +932,15 @@ savedVideoDisplay.textContent = "保存された動画URLはありません。";
 });
 } else {
 currentUid = null;
+currentUserKey = "";
+isDoctor = false;
+doctorAssignedForUser = [];
+tabDoctor.style.display = "none";
 appScreen.style.display = "none";
 authScreen.style.display = "flex";
-renderChecklist({});
+renderChecklist();
 }
 });
 </script>
 </body>
 </html>
-
-
