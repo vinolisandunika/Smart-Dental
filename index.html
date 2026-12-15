@@ -36,7 +36,7 @@ color: var(--text-main);
 min-height: 100vh;
 }
 
-/* Auth Screen */
+/* Auth Screen (Unchanged) */
 #auth-screen {
 min-height: 100vh;
 display: flex;
@@ -523,36 +523,28 @@ margin-left: 18%;
 .chat-row {
 display: flex;
 gap: 8px;
+flex-wrap: wrap;
 }
 
 .chat-row input {
 flex: 1;
+min-width: 180px;
 padding: 10px 12px;
 border: 1px solid var(--border-color);
 border-radius: 8px;
 font-size: 14px;
 }
-
-.ios-note {
-margin-top: 14px;
-padding: 12px 14px;
-border-radius: 10px;
-background: var(--teal-light);
-color: var(--teal-dark);
-font-size: 12px;
-line-height: 1.55;
-}
 </style>
 </head>
 <body>
 
-<!-- Login / Register Screen (Unchanged) -->
+<!-- Login / Register Screen (Preserved) -->
 <div id="auth-screen">
 <div class="auth-card">
 <div class="auth-header">
 <div class="auth-badge">SMART DENTAL ASSISTANT</div>
-<h1 id="auth-heading">歯科助手トレーニング</h1>
-<p id="auth-sub">名前と生年月日だけで登録・ログインできます</p>
+<h1>歯科助手トレーニング</h1>
+<p>名前と生年月日だけで登録・ログインできます</p>
 </div>
 
 <div class="mode-tabs">
@@ -562,7 +554,7 @@ line-height: 1.55;
 
 <form id="auth-form">
 <div class="form-group">
-<label for="user-name" id="lbl-name">名前（Name / ID）</label>
+<label for="user-name">名前（Name / ID）</label>
 <input
 type="text"
 id="user-name"
@@ -570,11 +562,11 @@ placeholder="例: vinoli（院長は doctor）"
 autocomplete="username"
 required
 />
-<div class="hint-text" id="hint-name">半角英数字がおすすめです（Doctor管理は「doctor」または「admin」）</div>
+<div class="hint-text">半角英数字がおすすめです（Doctor管理は「doctor」または「admin」）</div>
 </div>
 
 <div class="form-group">
-<label for="user-bday" id="lbl-bday">生年月日（Birthday / パスワード）</label>
+<label for="user-bday">生年月日（Birthday / パスワード）</label>
 <input
 type="password"
 id="user-bday"
@@ -582,16 +574,12 @@ placeholder="例: 20030512（6文字以上）"
 autocomplete="current-password"
 required
 />
-<div class="hint-text" id="hint-bday">6文字以上の数字・英数字を入力してください</div>
+<div class="hint-text">6文字以上の数字・英数字を入力してください</div>
 </div>
 
 <button type="submit" id="auth-submit" class="btn-primary">ログイン</button>
 <div id="auth-error"></div>
 </form>
-
-<div class="ios-note" id="ios-install-note">
-📱 <strong>iPhone App (Home Screen):</strong> Safariで開いた後、共有ボタン（□↑）→「ホーム画面に追加」でアプリとして使えます。
-</div>
 </div>
 </div>
 
@@ -639,7 +627,7 @@ required
 <!-- 3. Clinic Video Library (Doctor/Admin CRUD + Staff View) & Personal Video URL -->
 <section id="panel-video" class="panel">
 <h3 id="sec-video" style="margin-bottom: 8px; color: var(--teal-dark);">クリニック公式トレーニング動画ライブラリ</h3>
-<p id="video-desc" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">ログイン中のスタッフのみ閲覧できます。Doctor/Adminは追加・編集・削除が可能です。</p>
+<p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">ログイン中のスタッフのみ閲覧できます。Doctor/Adminは追加・編集・削除が可能です。</p>
 
 <div id="doctor-video-panel" class="video-box" style="display:none; background: var(--teal-light); border-color: var(--teal-main);">
 <h4 style="color: var(--teal-dark); margin-bottom: 8px;">🎬 Doctor/Admin 動画追加・編集</h4>
@@ -677,16 +665,17 @@ required
 <div id="history-mod-list"></div>
 </section>
 
-<!-- 5. AI Dental Assistant Helper -->
+<!-- 5. AI Dental Assistant Helper (Chat & Voice) -->
 <section id="panel-ai" class="panel">
 <h3 id="sec-ai" style="margin-bottom: 8px; color: var(--teal-dark);">AI 歯科助手サポート（Chat & Voice）</h3>
-<p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">CR、Set、根治（根管治療）、滅菌、バキューム、印象などの準備器具や流れを質問できます。</p>
+<p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">CR、Set、根治（根管治療）、滅菌、バキュームなどの準備器具や流れを質問できます。</p>
 <div class="chat-window" id="ai-chat-window">
 <div class="bubble bubble-bot">こんにちは！歯科助手AIアシスタントです。「CRの器具」「根治の手順」「滅菌」などを入力して質問してください。</div>
 </div>
 <div class="chat-row">
 <input type="text" id="ai-question-input" placeholder="質問を入力（例: CRの準備物は？）..." />
 <button type="button" id="ai-send-btn" class="btn-primary" style="width:auto; margin-top:0; padding:10px 18px;">送信</button>
+<button type="button" id="ai-voice-btn" class="btn-lang" style="border:1px solid var(--teal-main); padding:10px 12px;">🔊 音声読上</button>
 </div>
 </section>
 
@@ -736,7 +725,8 @@ set,
 push,
 remove,
 update,
-onValue
+onValue,
+get
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
@@ -753,6 +743,21 @@ measurementId: "G-KYSJ3NN9SF"
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
+
+// Register inline PWA Manifest for iPhone / Android Home Screen
+const manifestData = {
+name: "Smart Dental Assistant",
+short_name: "Smart Dental",
+start_url: ".",
+display: "standalone",
+background_color: "#0f5c6e",
+theme_color: "#0f5c6e"
+};
+const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+const manifestLink = document.createElement("link");
+manifestLink.rel = "manifest";
+manifestLink.href = URL.createObjectURL(manifestBlob);
+document.head.appendChild(manifestLink);
 
 const DEFAULT_ITEMS = [
 { id: "item_1", ja: "朝礼・身だしなみ・手指消毒の確認", en: "Morning briefing, appearance & hand hygiene check" },
@@ -810,26 +815,7 @@ toolsEn: "Heavy gloves, Enzymatic detergent, Ultrasonic cleaner, Sterilization p
 ];
 
 let lang = "ja";
-const TEXTS = {
-ja: {
-headerTitle: "歯科助手トレーニング",
-secChecklist: "基本業務・割り当てタスク（毎日自動リセット・完了時刻自動保存）",
-secManual: "処置マニュアル・検索（Steps / 器具 / 動画）",
-secVideo: "クリニック公式トレーニング動画ライブラリ",
-secHistory: "タスク履歴 & 変更履歴（History）",
-secAi: "AI 歯科助手サポート（Chat & Voice）",
-logout: "ログアウト"
-},
-en: {
-headerTitle: "Smart Dental Assistant",
-secChecklist: "Daily & Assigned Tasks (Auto Daily Reset & Timestamp)",
-secManual: "Treatment Manual & Search (Steps / Tools / Videos)",
-secVideo: "Clinic Training Video Library",
-secHistory: "Task & Modification History",
-secAi: "AI Dental Assistant Helper",
-logout: "Logout"
-}
-};
+let lastBotReply = "こんにちは！歯科助手AIアシスタントです。";
 
 function getTodayKey() {
 const d = new Date();
@@ -906,24 +892,29 @@ bdayInput.setAttribute("autocomplete", "new-password");
 tabLogin.addEventListener("click", () => setMode("login"));
 tabRegister.addEventListener("click", () => setMode("register"));
 
-function applyLangUI() {
-const t = TEXTS[lang];
-document.getElementById("header-title").textContent = t.headerTitle;
-document.getElementById("sec-checklist").textContent = t.secChecklist;
-document.getElementById("sec-manual").textContent = t.secManual;
-document.getElementById("sec-video").textContent = t.secVideo;
-document.getElementById("sec-history").textContent = t.secHistory;
-document.getElementById("sec-ai").textContent = t.secAi;
-btnLogout.textContent = t.logout;
+btnLang.addEventListener("click", () => {
+lang = lang === "ja" ? "en" : "ja";
+document.getElementById("header-title").textContent = lang === "ja" ? "歯科助手トレーニング" : "Smart Dental Assistant";
+document.getElementById("sec-checklist").textContent = lang === "ja"
+? "基本業務・割り当てタスク（毎日自動リセット・完了時刻自動保存）"
+: "Daily & Assigned Tasks (Auto Daily Reset & Timestamp)";
+document.getElementById("sec-manual").textContent = lang === "ja"
+? "処置マニュアル・検索（Steps / 器具 / 動画）"
+: "Treatment Manual & Search (Steps / Tools / Videos)";
+document.getElementById("sec-video").textContent = lang === "ja"
+? "クリニック公式トレーニング動画ライブラリ"
+: "Clinic Training Video Library";
+document.getElementById("sec-history").textContent = lang === "ja"
+? "タスク履歴 & 変更履歴（History）"
+: "Task & Modification History";
+document.getElementById("sec-ai").textContent = lang === "ja"
+? "AI 歯科助手サポート（Chat & Voice）"
+: "AI Dental Assistant Helper";
+btnLogout.textContent = lang === "ja" ? "ログアウト" : "Logout";
 setMode(mode);
 renderChecklist();
 renderManuals(document.getElementById("manual-search").value);
 renderClinicVideos();
-}
-
-btnLang.addEventListener("click", () => {
-lang = lang === "ja" ? "en" : "ja";
-applyLangUI();
 });
 
 document.querySelectorAll(".nav-tab").forEach((btn) => {
@@ -1275,6 +1266,7 @@ ans = "滅菌手順：厚手グローブ着用 → 酵素洗剤浸漬 → 超音
 ans = "バキュームは術者の視界と吸引を妨げない位置に保ち、歯面や軟組織を傷つけないよう先端の角度に注意します。";
 }
 
+lastBotReply = ans;
 const bBubble = document.createElement("div");
 bBubble.className = "bubble bubble-bot";
 bBubble.textContent = ans;
@@ -1285,6 +1277,15 @@ win.scrollTop = win.scrollHeight;
 document.getElementById("ai-send-btn").addEventListener("click", askAiHelper);
 document.getElementById("ai-question-input").addEventListener("keypress", (e) => {
 if (e.key === "Enter") askAiHelper();
+});
+
+document.getElementById("ai-voice-btn").addEventListener("click", () => {
+if ("speechSynthesis" in window) {
+const utter = new SpeechSynthesisUtterance(lastBotReply);
+utter.lang = "ja-JP";
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(utter);
+}
 });
 
 document.getElementById("btn-assign-task").addEventListener("click", async () => {
@@ -1429,7 +1430,7 @@ btnLogout.addEventListener("click", async () => {
 await signOut(auth);
 });
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
 unsubs.forEach((u) => u());
 unsubs = [];
 
@@ -1438,8 +1439,29 @@ currentUid = user.uid;
 authScreen.style.display = "none";
 appScreen.style.display = "block";
 
-currentName = nameInput.value.trim() || user.email.split("@")[0];
-isDoctor = currentName.toLowerCase().includes("doctor") || currentName.toLowerCase().includes("admin");
+const emailPrefix = user.email.split("@")[0];
+let profileName = nameInput.value.trim() || emailPrefix;
+let profileRole = "assistant";
+
+try {
+const profSnap = await get(ref(db, `users/${currentUid}/profile`));
+if (profSnap.exists()) {
+const p = profSnap.val();
+if (p.displayName) profileName = p.displayName;
+if (p.role) profileRole = p.role;
+} else {
+await set(ref(db, `users/${currentUid}/profile`), {
+displayName: profileName,
+role: profileName.toLowerCase().includes("doctor") || profileName.toLowerCase().includes("admin") ? "doctor" : "assistant",
+createdAt: Date.now()
+});
+}
+} catch (e) {
+console.error("Profile load error:", e);
+}
+
+currentName = profileName;
+isDoctor = profileRole === "doctor" || currentName.toLowerCase().includes("doctor") || currentName.toLowerCase().includes("admin");
 
 currentUserLabel.textContent = `ユーザー: ${currentName} ${isDoctor ? "(Doctor/Admin)" : ""}`;
 syncStatus.textContent = "同期中...";
@@ -1511,4 +1533,3 @@ authScreen.style.display = "flex";
 </script>
 </body>
 </html>
-
