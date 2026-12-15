@@ -472,13 +472,12 @@ const DEFAULT_ITEMS = [
 { id: "item_5", text: "診療後の片付け・洗浄・滅菌処理" }
 ];
 
-let mode = "login"; // "login" | "register"
+let mode = "login";
 let currentUid = null;
 let currentChecklistState = {};
 let dbUnsubscribeChecklist = null;
 let dbUnsubscribeVideo = null;
 
-// DOM Elements
 const authScreen = document.getElementById("auth-screen");
 const appScreen = document.getElementById("app-screen");
 const tabLogin = document.getElementById("tab-login");
@@ -496,7 +495,6 @@ const videoUrlInput = document.getElementById("video-url-input");
 const saveVideoBtn = document.getElementById("save-video-btn");
 const savedVideoDisplay = document.getElementById("saved-video-display");
 
-// Convert Name -> synthetic Email behind the scenes
 function nameToEmail(rawName) {
 const cleaned = rawName
 .trim()
@@ -535,7 +533,6 @@ bdayInput.setAttribute("autocomplete", "new-password");
 tabLogin.addEventListener("click", () => setMode("login"));
 tabRegister.addEventListener("click", () => setMode("register"));
 
-// Navigation Tabs
 document.querySelectorAll(".nav-tab").forEach((btn) => {
 btn.addEventListener("click", () => {
 document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
@@ -598,7 +595,6 @@ syncStatus.textContent = "保存エラー";
 }
 });
 
-// Register or Login submit
 authForm.addEventListener("submit", async (e) => {
 e.preventDefault();
 clearError();
@@ -653,7 +649,6 @@ btnLogout.addEventListener("click", async () => {
 await signOut(auth);
 });
 
-// Auth state listener
 onAuthStateChanged(auth, (user) => {
 if (dbUnsubscribeChecklist) {
 dbUnsubscribeChecklist();
